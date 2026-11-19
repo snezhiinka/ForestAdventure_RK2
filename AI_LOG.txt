@@ -1,33 +1,36 @@
-# AI_LOG.txt — Week 10 Enemy AI
+AI_LOG.txt — Week 11: Data and Saves
 
-**Project:** Forest Adventure  
-**Assignment:** Week 10 — Enemy AI  
-**Date:** November 11–12, 2026
+Project: Forest Adventure
+Student: Amanova Gulnura
+Assignment: Week 11 — Data and Saves
+Date: November 18–19, 2026
+AI Tool Used: ChatGPT (OpenAI)
 
-## AI Tool Used
-ChatGPT (OpenAI)
+1. Purpose
+I used ChatGPT to understand ScriptableObjects, data-driven level loading, JSON saving and loading, and connecting saved progress to the Unity user interface.
 
-## Purpose
-I used ChatGPT as a learning assistant to understand finite state machines (FSM), Raycast detection, enemy movement, attacks, and cooldown systems in Unity.
+2. AI Assistance
+- Received code suggestions and explanations for LevelData, LevelLoader, SaveManager, LevelSelectMenu, and ItemData.
+- Received help connecting level completion and coin scores to the JSON save file through GameManager2D and Player2D.
+- Received guidance on setting up scene names, enemy prefabs and spawn positions, locked level buttons, and a Reset Progress confirmation panel.
+- Received suggestions for updating ProfileSettings so the music-volume slider saves its value in JSON.
+- Used ChatGPT to troubleshoot Unity Inspector references, compilation errors, and scene-loading problems.
 
-## AI Assistance
-- Received code suggestions for Patroller, Shooter, Charger, and projectile mechanics.
-- Used explanations to understand Patrol, Chase, Attack, and Recovery states.
-- Received guidance for camera movement, Unity Inspector settings, and sprite animations.
-- Used ChatGPT to investigate compilation and gameplay problems.
+3. Problems and Solutions
+- Scene loading initially failed because older scene names were still being used. I checked the A11 scene names in the level data, menu buttons, and Build Profiles, then retested the transitions.
+- The Exit object moved unexpectedly when LevelLoader applied its saved position. I temporarily disabled that position assignment to preserve the working portal.
+- Duplicate methods and a duplicate field in LevelSelectMenu.cs caused compilation errors. I removed the duplicates and retested.
+- Locked level buttons were functionally disabled but looked active. I updated their visual states and checked them against the unlocked-level data.
 
-## Problems and Solutions
-A modification to PatrollerA10.cs caused compilation errors because several methods were nested incorrectly. I corrected the structure and tested the script in Unity.
+4. Testing and Results
+- I tested the transitions from the first to the second and third A11 levels in the Unity Editor.
+- I confirmed that collecting three coins produced a level score of 300 with 100 points per coin, and that the completion and save messages appeared in the Console.
+- I tested saving and loading progress, unlocking the next level, and resetting progress with a confirmation dialog.
+- I deliberately corrupted save.json and verified that the game logged a JSON parse warning and recovered using default data without crashing.
+- I checked that a changed music-volume value was written to the JSON save data.
 
-I also adjusted enemy positions, platforms, animation settings, and gameplay parameters during development.
+5. AI Code Disclosure
+ChatGPT suggested and revised substantial portions of the Assignment 11 scripts. I incorporated the suggestions, assigned references and data in the Unity Inspector, and tested the resulting behavior. The exact percentage of AI-generated code has not been measured; it should be checked against the course requirements before submission.
 
-## Testing
-Two players tested the game on an iPhone.
-
-- Player 1: 4 attempts; Shooter was difficult.
-- Player 2: 4 attempts; Shooter was difficult and the joystick was uncomfortable.
-
-The feedback was used to evaluate the difficulty and plan balance adjustments.
-
-## AI Code Disclosure
-ChatGPT provided substantial initial code for the enemy AI scripts. The suggested code was integrated, configured, debugged, and tested in Unity. The amount of AI-generated code must be checked against the assignment's 90% limit.
+6. Remaining Verification
+At the time of writing, a final iPhone build for Assignment 11 and use of the LevelData time-limit field had not yet been confirmed. These should not be described as completed tests unless verified.

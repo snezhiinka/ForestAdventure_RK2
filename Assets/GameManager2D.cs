@@ -17,13 +17,14 @@ public class GameManager2D : MonoBehaviour
     {
         Time.timeScale = 1f;
 
-        winPanel.SetActive(false);
-        losePanel.SetActive(false);
-        if (pausePanel != null)
-        {
-            pausePanel.SetActive(false);
-        }
+        if (winPanel != null)
+            winPanel.SetActive(false);
 
+        if (losePanel != null)
+            losePanel.SetActive(false);
+
+        if (pausePanel != null)
+            pausePanel.SetActive(false);
     }
 
     public void WinGame()
@@ -31,6 +32,7 @@ public class GameManager2D : MonoBehaviour
         if (gameEnded) return;
 
         gameEnded = true;
+        SaveLevelProgress();
 
         if (gameHUD != null)
             gameHUD.SetActive(false);
@@ -38,16 +40,55 @@ public class GameManager2D : MonoBehaviour
         if (bossBar != null)
             bossBar.SetActive(false);
 
-        if (!string.IsNullOrWhiteSpace(nextLevelName))
+        string nextScene = GetNextLevel();
+
+        if (!string.IsNullOrEmpty(nextScene) &&
+            Application.CanStreamedLevelBeLoaded(nextScene))
         {
             Time.timeScale = 1f;
-            SceneManager.LoadScene(nextLevelName);
+            SceneManager.LoadScene(nextScene);
         }
         else
         {
-            winPanel.SetActive(true);
+            if (!string.IsNullOrEmpty(nextScene))
+                Debug.LogError("Scene not in Build Profiles: " + nextScene);
+
+            if (winPanel != null)
+                winPanel.SetActive(true);
+
             Time.timeScale = 0f;
         }
+    }
+
+    string GetNextLevel()
+    {
+        LevelLoader loader =
+            FindFirstObjectByType<LevelLoader>();
+
+        if (loader != null && loader.levels != null)
+        {
+            string currentScene =
+                SceneManager.GetActiveScene().name;
+
+            for (int i = 0; i < loader.levels.Length; i++)
+            {
+                LevelData level = loader.levels[i];
+
+                if (level != null &&
+                    level.sceneName == currentScene)
+                {
+                    if (i + 1 < loader.levels.Length &&
+                        loader.levels[i + 1] != null)
+                    {
+                        return loader.levels[i + 1].sceneName;
+                    }
+
+                    return "";
+                }
+            }
+        }
+
+        return nextLevelName;
     }
 
     public void LoseGame()
@@ -62,10 +103,11 @@ public class GameManager2D : MonoBehaviour
         if (bossBar != null)
             bossBar.SetActive(false);
 
-        losePanel.SetActive(true);
+        if (losePanel != null)
+            losePanel.SetActive(true);
+
         Time.timeScale = 0f;
     }
-
 
     public void PauseGame()
     {
@@ -78,15 +120,15 @@ public class GameManager2D : MonoBehaviour
     public void ContinueGame()
     {
         if (pausePanel != null)
-        {
             pausePanel.SetActive(false);
-        }
 
         Time.timeScale = 1f;
     }
+
     public void PlayAgain()
     {
         Time.timeScale = 1f;
+
         SceneManager.LoadScene(
             SceneManager.GetActiveScene().name
         );
@@ -97,4 +139,50 @@ public class GameManager2D : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene("Main menu");
     }
+
+    void SaveLevelProgress()
+    {
+        if (SaveManager.Instance == null)
+            return;
+
+        LevelLoader loader =
+            FindFirstObjectByType<LevelLoader>();
+
+        if (loader == null || loader.levels == null)
+            return;
+
+        string sceneName =
+            SceneManager.GetActiveScene().name;
+
+        for (int i = 0; i < loader.levels.Length; i++)
+        {
+            LevelData level = loader.levels[i];
+
+            if (level != null &&
+                level.sceneName == sceneName)
+            {
+                int levelNumber = i + 1;
+                int score = 0;
+
+
+                Player2D player =
+                    FindFirstObjectByType<Player2D>();
+
+                if (player != null && level.coinItem != null)
+                {
+                    score = player.GetCoinCount() *
+                        level.coinItem.pointsPerCoin;
+                }
+
+                SaveManager.Instance.CompleteLevel(
+                    levelNumber, score, loader.levels.Length
+                );
+                Debug.Log("Level score: " + score);
+                Debug.Log("Completed level: " + levelNumber);
+                return;
+            }
+        }
+    }
+
+
 }

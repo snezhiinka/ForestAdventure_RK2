@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -12,55 +13,90 @@ public class ProfileSettings : MonoBehaviour
     public Slider volumeSlider;
     public AudioSource bgSound;
 
-    // pull everything saved back out on start
     void Start()
     {
-        nameField.text = PlayerPrefs.GetString("PlayerName", "");
-        colorDropdown.value = PlayerPrefs.GetInt("PlayerColor", 0);
-        fullscreenToggle.isOn = PlayerPrefs.GetInt("Fullscreen", 1) == 1;
-        musicToggle.isOn = PlayerPrefs.GetInt("Music", 1) == 1;
-        volumeSlider.value = PlayerPrefs.GetFloat("Volume", 1f);
+        nameField.SetTextWithoutNotify(
+            PlayerPrefs.GetString("PlayerName", "")
+        );
+
+        colorDropdown.SetValueWithoutNotify(
+            PlayerPrefs.GetInt("PlayerColor", 0)
+        );
+
+        fullscreenToggle.SetIsOnWithoutNotify(
+            PlayerPrefs.GetInt("Fullscreen", 1) == 1
+        );
+
+        musicToggle.SetIsOnWithoutNotify(
+            PlayerPrefs.GetInt("Music", 1) == 1
+        );
+
+        float volume = PlayerPrefs.GetFloat("Volume", 1f);
+
+        if (SaveManager.Instance != null)
+        {
+            volume = SaveManager.Instance.data.musicVolume;
+        }
+
+        volumeSlider.SetValueWithoutNotify(volume);
+
+        Screen.fullScreen = fullscreenToggle.isOn;
+
+        if (bgSound != null)
+        {
+            bgSound.volume = volume;
+            bgSound.mute = !musicToggle.isOn;
+        }
     }
 
-    // the name input field
     public void SaveName(string value)
     {
         PlayerPrefs.SetString("PlayerName", value);
         PlayerPrefs.Save();
     }
 
-    // the colour dropdown
     public void SaveColor(int index)
     {
         PlayerPrefs.SetInt("PlayerColor", index);
+        PlayerPrefs.Save();
     }
 
-    // the Fullscreen checkbox
     public void SetFullscreen(bool isOn)
     {
         Screen.fullScreen = isOn;
         PlayerPrefs.SetInt("Fullscreen", isOn ? 1 : 0);
+        PlayerPrefs.Save();
     }
 
-    // the Music checkbox
     public void SetMusic(bool isOn)
     {
-        bgSound.mute = !isOn;
+        if (bgSound != null)
+            bgSound.mute = !isOn;
+
         PlayerPrefs.SetInt("Music", isOn ? 1 : 0);
+        PlayerPrefs.Save();
     }
 
-    // the Reset button
+    public void SetVolume(float value)
+    {
+        if (bgSound != null)
+            bgSound.volume = value;
+
+        PlayerPrefs.SetFloat("Volume", value);
+        PlayerPrefs.Save();
+
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.SaveSettings(
+                value,
+                SaveManager.Instance.data.soundVolume
+            );
+        }
+    }
+
     public void ResetAll()
     {
         PlayerPrefs.DeleteAll();
         SceneManager.LoadScene("Main menu");
     }
-    public void SetVolume(float value)
-    {
-        bgSound.volume = value;
-
-        PlayerPrefs.SetFloat("Volume", value);
-        PlayerPrefs.Save();
-    }
-
 }

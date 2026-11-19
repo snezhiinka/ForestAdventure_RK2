@@ -4,6 +4,7 @@ using UnityEngine;
 public class ChargerA10 : MonoBehaviour
 {
     public Transform player;
+    public EnemyStats stats;
 
     public Sprite idleSprite;
     public Sprite windUpSprite;
@@ -34,6 +35,15 @@ public class ChargerA10 : MonoBehaviour
 
     void Start()
     {
+        if (stats != null)
+        {
+            detectionRange = stats.detectionRange;
+            windUp = stats.windUp;
+            dashSpeed = stats.dashSpeed;
+            dashDuration = stats.dashDuration;
+            recoveryTime = stats.recoveryTime;
+            damage = stats.damage;
+        }
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
 

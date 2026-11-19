@@ -5,6 +5,7 @@ public class ShooterEnemyA10 : MonoBehaviour
 {
     public Transform player;
     public GameObject bulletPrefab;
+    public EnemyStats stats;
 
     public Sprite idleSprite;
     public Sprite aimSprite;
@@ -27,6 +28,13 @@ public class ShooterEnemyA10 : MonoBehaviour
 
     void Start()
     {
+        if (stats != null)
+        {
+            visionRange = stats.visionRange;
+            windUp = stats.windUp;
+            cooldown = stats.cooldown;
+        }
+
         sr = GetComponent<SpriteRenderer>();
         originalColor = sr.color;
 
@@ -153,6 +161,11 @@ public class ShooterEnemyA10 : MonoBehaviour
             bullet.GetComponent<EnemyBulletA10>();
 
         if (projectile != null)
+            if (stats != null)
+            {
+                projectile.speed = stats.speed;
+                projectile.damage = stats.damage;
+            }
             projectile.Launch(direction);
     }
 }

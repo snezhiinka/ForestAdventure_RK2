@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 
 public class Player2D : MonoBehaviour
 {
+    public PlayerStats stats;
     public float jumpForce = 12f;
     public float speed = 7f;
     public float fallLimit = -6f;
@@ -37,6 +38,12 @@ public class Player2D : MonoBehaviour
         return coins >= coinsTotal;
     }
 
+    public int GetCoinCount()
+    {
+        return coins;
+    }
+
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -55,6 +62,11 @@ public class Player2D : MonoBehaviour
 
     void Start()
     {
+        if (stats != null)
+        {
+            speed = stats.speed;
+            jumpForce = stats.jumpForce;
+        }
         // Count all coins in the scene
         coinsTotal = GameObject.FindGameObjectsWithTag("Coin").Length;
         health = GetComponent<Health>();

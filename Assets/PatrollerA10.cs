@@ -4,6 +4,7 @@ using UnityEngine;
 public class PatrollerA10 : MonoBehaviour
 {
     public Transform player;
+    public EnemyStats stats;
 
     public float speed = 1.5f;
     public float chaseSpeed = 2.5f;
@@ -33,6 +34,21 @@ public class PatrollerA10 : MonoBehaviour
 
     void Start()
     {
+        if (stats != null)
+        {
+            speed = stats.speed;
+            chaseSpeed = stats.chaseSpeed;
+            moveDistance = stats.moveDistance;
+
+            visionRange = stats.visionRange;
+            visionAngle = stats.visionAngle;
+
+            attackRange = stats.attackRange;
+            damage = stats.damage;
+            windUp = stats.windUp;
+            cooldown = stats.cooldown;
+        }
+
         startX = transform.position.x;
 
         rb = GetComponent<Rigidbody2D>();

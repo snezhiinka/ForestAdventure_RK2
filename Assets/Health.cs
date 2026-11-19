@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 public class Health : MonoBehaviour
 {
     public int hp = 3;
+    public PlayerStats stats;
 
     public AudioClip hurtClip;
     public AudioClip healClip;
@@ -22,6 +23,11 @@ public class Health : MonoBehaviour
 
     void Start()
     {
+        if (stats != null)
+        {
+            hp = Mathf.Clamp(stats.maxHP, 1, 3);      
+        }
+
         sr = GetComponent<SpriteRenderer>();
         audioSource = GetComponent<AudioSource>();
 
@@ -79,7 +85,12 @@ public class Health : MonoBehaviour
     {
         if (hp <= 0) return;
 
-        hp = Mathf.Min(hp + amount, 3);
+        int maxHP = stats != null
+    ? Mathf.Clamp(stats.maxHP, 1, 3)
+    : 3;
+
+        hp = Mathf.Min(hp + amount, maxHP);
+
 
         UpdateHearts();
 

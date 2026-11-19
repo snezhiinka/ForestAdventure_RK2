@@ -6,14 +6,11 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Forest_Level2_A10.unity
-    guid: 6e2058577d6134800b1d1c1912f88053
+    path: Assets/Scenes/Main menu.unity
+    guid: beb574f8bdaad4bce9ddb26a48a79404
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
-    path: Assets/Scenes/Main menu.unity
-    guid: beb574f8bdaad4bce9ddb26a48a79404
   - enabled: 0
     path: Assets/Scenes/Level 1.unity
     guid: fd252f240b2ab441ba00520d7a314fab
@@ -41,8 +38,20 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/Forest_Level2.unity
     guid: 4b8e36f65849a48298e3ec9ffeebca1d
-  - enabled: 0
+  - enabled: 1
+    path: Assets/Scenes/Forest_Level1_A11.unity
+    guid: ed90ecc81f7e247678f2a3e556cad4d3
+  - enabled: 1
+    path: Assets/Scenes/Forest_Level2_A11.unity
+    guid: 3d60382aa679948bba437aa03537842f
+  - enabled: 1
+    path: Assets/Scenes/Forest_Data_A11.unity
+    guid: faae62747d2ba40efb809d33f459e5ae
+  - enabled: 1
     path: Assets/Scenes/Forest_Level3.unity
     guid: 9ab77df09c60e4b48b2b2de68b16071b
+  - enabled: 0
+    path: Assets/Scenes/Forest_Level2_A10.unity
+    guid: 6e2058577d6134800b1d1c1912f88053
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

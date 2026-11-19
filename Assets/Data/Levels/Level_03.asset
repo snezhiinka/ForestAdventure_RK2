@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca5f5ed57142846a8b8623ea9a46f192, type: 3}
+  m_Name: Level_03
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  levelName: Forest Level 3
+  sceneName: Forest_Data_A11
+  enemyPrefabs:
+  - {fileID: 6997484742939644078, guid: b9358a7e08dc249aca4777fdedb58404, type: 3}
+  - {fileID: 462406347012577789, guid: 165bd8493b5624f8dac27ade08f22d64, type: 3}
+  - {fileID: 3235445591378644265, guid: b8bc1934f2ba643c7a13992f6c2a0b2b, type: 3}
+  enemySpawnPositions:
+  - {x: 1.3, y: -2.75}
+  - {x: 15.31, y: 1.46}
+  - {x: 24.93, y: -2.67}
+  playerSpawnPosition: {x: -8.12, y: -2.42}
+  goalPosition: {x: 33.99, y: -2}
+  timeLimit: 120
+  requiredCoins: 3
+  coinItem: {fileID: 11400000, guid: d629db7a6fd744c6985a2a127bf14d9e, type: 2}
