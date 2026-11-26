@@ -135,3 +135,16 @@ ChatGPT was used to explain the Unity workflow, suggest C# code, review errors, 
 ## Conclusion
 
 The Week 11 work added a data-driven three-level structure, a JSON save file, persistent level unlocks, a best-score value, a reset confirmation menu, and recovery from malformed save data. The main level sequence and several save features were tested in the Unity Editor. The remaining checks are listed above and should not be marked complete without evidence.
+
+# Assignment 12 — Sound Pass
+Author: Amanova Gulnura
+
+## AI Decisions Log
+
+| Date | Problem | Decision and Changes |
+|---|---|---|
+| 2026-11-25 | The first generated sounds did not match my game's style. | I used JFXR to generate and select better sound effects. |
+| 2026-11-25 | Old and new background music played together. | I checked the AudioSources and changed audio routing to avoid duplicate music. |
+| 2026-11-26 | The pause snapshot was called, but the music volume did not change. | I tested the Console logs and added an AudioSource volume fallback in PauseAudioA12. |
+| 2026-11-26 | The original settings had only one volume slider. | I added separate Music and SFX sliders using AudioSettingsA12 and PlayerPrefs. |
+

@@ -531,7 +531,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.008678347, y: -0.10857451}
+  m_Offset: {x: -0.008678317, y: -0.062806726}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -541,7 +541,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.3028097, y: 2.3047087}
+  m_Size: {x: 1.3028097, y: 2.2131732}
   m_EdgeRadius: 0
 --- !u!50 &244351959
 Rigidbody2D:
@@ -639,7 +639,7 @@ Transform:
   m_GameObject: {fileID: 244351957}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.12, y: -2.63, z: 0}
+  m_LocalPosition: {x: -8.12, y: -2.4, z: 0}
   m_LocalScale: {x: 0.76, y: 0.75, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -657,6 +657,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 945ade3cbe1e54990ade30b24d1229ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player2D
+  stats: {fileID: 11400000, guid: 9f7d8ef0bd8cc4df5937a919ed277276, type: 2}
   jumpForce: 12
   speed: 6
   fallLimit: -6
@@ -827,6 +828,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   hp: 3
+  stats: {fileID: 11400000, guid: 9f7d8ef0bd8cc4df5937a919ed277276, type: 2}
   hurtClip: {fileID: 0}
   healClip: {fileID: 0}
   gameManager: {fileID: 2121627672}
@@ -3384,7 +3386,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.11185646, y: -0.2829988}
+  m_Offset: {x: 0.11185646, y: -0.18386157}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -3394,7 +3396,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 7.8141136, y: 1.0421772}
+  m_Size: {x: 7.8141136, y: 1.2404517}
   m_EdgeRadius: 0
 --- !u!212 &807927287
 SpriteRenderer:
@@ -3917,6 +3919,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatrollerA10
   player: {fileID: 244351961}
+  stats: {fileID: 0}
   speed: 1.5
   chaseSpeed: 2.5
   moveDistance: 1.44
@@ -4127,13 +4130,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShooterEnemyA10
   player: {fileID: 244351961}
   bulletPrefab: {fileID: 6440476866256418470, guid: 7db34ae02aa84477fac5d448d82623ff, type: 3}
+  stats: {fileID: 11400000, guid: c274aa5d4e9aa47feba4f6f7a6885858, type: 2}
   idleSprite: {fileID: 5821466378198437847, guid: c36617f1ddd1142ee81e94a66ad979bf, type: 3}
   aimSprite: {fileID: 1550736134, guid: c36617f1ddd1142ee81e94a66ad979bf, type: 3}
   chargeSprite: {fileID: 1823295305, guid: c36617f1ddd1142ee81e94a66ad979bf, type: 3}
   shootSprite: {fileID: 1785955771, guid: c36617f1ddd1142ee81e94a66ad979bf, type: 3}
   visionRange: 7
   windUp: 0.7
-  cooldown: 1.7
+  cooldown: 2.5
   wallLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -5844,6 +5848,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatrollerA10
   player: {fileID: 244351961}
+  stats: {fileID: 11400000, guid: 24ceb15e2c78a48209fe9e7cb671c03b, type: 2}
   speed: 1.5
   chaseSpeed: 2.5
   moveDistance: 1.44
@@ -6224,6 +6229,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatrollerA10
   player: {fileID: 244351961}
+  stats: {fileID: 0}
   speed: 1.5
   chaseSpeed: 2.5
   moveDistance: 1.44
@@ -6433,6 +6439,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChargerA10
   player: {fileID: 244351961}
+  stats: {fileID: 11400000, guid: e09b68d1ca52649cf9c7d74bbd10eb9c, type: 2}
   idleSprite: {fileID: -6092471154608285299, guid: 0fa32e3fb41dc420ea52e3fb7af8f9b4, type: 3}
   windUpSprite: {fileID: 684855905, guid: 0fa32e3fb41dc420ea52e3fb7af8f9b4, type: 3}
   dashSprite1: {fileID: -176806947, guid: 0fa32e3fb41dc420ea52e3fb7af8f9b4, type: 3}

@@ -744,8 +744,6 @@ MonoBehaviour:
   jumpForce: 12
   speed: 6
   fallLimit: -6
-  audioSource: {fileID: 244351963}
-  coinSound: {fileID: 8300000, guid: 67d6e91e70bbe4044a036a9f21916bae, type: 3}
   gameManager: {fileID: 2121627672}
   canJump: 1
   useThreeLives: 0
@@ -4355,7 +4353,7 @@ AudioSource:
   m_GameObject: {fileID: 2033506276}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -6894887938070898317, guid: 81c485448445d488dbc95dbb5a43e417, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: ece5cb514ef874c11a4a4f74476a14ba, type: 3}
   m_PlayOnAwake: 1

@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,8 +8,6 @@ public class Player2D : MonoBehaviour
     public float speed = 7f;
     public float fallLimit = -6f;
 
-    public AudioSource audioSource;
-    public AudioClip coinSound;
     public GameManager2D gameManager;
 
     public bool canJump = true;
@@ -32,7 +29,6 @@ public class Player2D : MonoBehaviour
     private Health health;
     private Vector3 startPosition;
 
-
     public bool HasAllCoins()
     {
         return coins >= coinsTotal;
@@ -42,7 +38,6 @@ public class Player2D : MonoBehaviour
     {
         return coins;
     }
-
 
     void Awake()
     {
@@ -67,11 +62,11 @@ public class Player2D : MonoBehaviour
             speed = stats.speed;
             jumpForce = stats.jumpForce;
         }
+
         // Count all coins in the scene
         coinsTotal = GameObject.FindGameObjectsWithTag("Coin").Length;
         health = GetComponent<Health>();
         startPosition = transform.position;
-    
     }
 
     void FixedUpdate()
@@ -99,7 +94,6 @@ public class Player2D : MonoBehaviour
     void Update()
     {
         Bounds bounds = playerCollider.bounds;
-
         onGround = false;
 
         Collider2D[] hits = Physics2D.OverlapBoxAll(
@@ -126,8 +120,13 @@ public class Player2D : MonoBehaviour
                 rb.linearVelocity.x,
                 jumpForce
             );
-        }
 
+            // A12: Play the new jump sound
+            if (SoundManagerA12.Instance != null)
+            {
+                SoundManagerA12.Instance.PlayJump();
+            }
+        }
 
         if (transform.position.y < fallLimit)
         {
@@ -142,9 +141,7 @@ public class Player2D : MonoBehaviour
                 gameManager.LoseGame();
             }
         }
-
     }
-
 
     void OnCollisionEnter2D(Collision2D other)
     {
@@ -165,9 +162,10 @@ public class Player2D : MonoBehaviour
             Destroy(other.gameObject);
             coins++;
 
-            if (audioSource != null && coinSound != null)
+            // A12: Use the new coin sound instead of the old AudioSource
+            if (SoundManagerA12.Instance != null)
             {
-                audioSource.PlayOneShot(coinSound);
+                SoundManagerA12.Instance.PlayCoin();
             }
 
             Debug.Log("Coins: " + coins + " / " + coinsTotal);

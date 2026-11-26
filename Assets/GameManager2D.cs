@@ -16,6 +16,7 @@ public class GameManager2D : MonoBehaviour
     void Start()
     {
         Time.timeScale = 1f;
+        SetPauseAudio(false);
 
         if (winPanel != null)
             winPanel.SetActive(false);
@@ -32,6 +33,11 @@ public class GameManager2D : MonoBehaviour
         if (gameEnded) return;
 
         gameEnded = true;
+
+        // A12: Victory sound
+        if (SoundManagerA12.Instance != null)
+            SoundManagerA12.Instance.PlayVictory();
+
         SaveLevelProgress();
 
         if (gameHUD != null)
@@ -51,7 +57,9 @@ public class GameManager2D : MonoBehaviour
         else
         {
             if (!string.IsNullOrEmpty(nextScene))
-                Debug.LogError("Scene not in Build Profiles: " + nextScene);
+                Debug.LogError(
+                    "Scene not in Build Profiles: " + nextScene
+                );
 
             if (winPanel != null)
                 winPanel.SetActive(true);
@@ -97,6 +105,10 @@ public class GameManager2D : MonoBehaviour
 
         gameEnded = true;
 
+        // A12: Defeat sound
+        if (SoundManagerA12.Instance != null)
+            SoundManagerA12.Instance.PlayDefeat();
+
         if (gameHUD != null)
             gameHUD.SetActive(false);
 
@@ -115,6 +127,9 @@ public class GameManager2D : MonoBehaviour
 
         pausePanel.SetActive(true);
         Time.timeScale = 0f;
+
+        // A12: Duck the music
+        SetPauseAudio(true);
     }
 
     public void ContinueGame()
@@ -123,11 +138,15 @@ public class GameManager2D : MonoBehaviour
             pausePanel.SetActive(false);
 
         Time.timeScale = 1f;
+
+        // A12: Restore normal music
+        SetPauseAudio(false);
     }
 
     public void PlayAgain()
     {
         Time.timeScale = 1f;
+        SetPauseAudio(false);
 
         SceneManager.LoadScene(
             SceneManager.GetActiveScene().name
@@ -137,8 +156,37 @@ public class GameManager2D : MonoBehaviour
     public void MainMenu()
     {
         Time.timeScale = 1f;
+        SetPauseAudio(false);
+
         SceneManager.LoadScene("Main menu");
     }
+
+    // A12: AudioMixer snapshot control
+
+    void SetPauseAudio(bool paused)
+    {
+        PauseAudioA12 audio =
+            FindFirstObjectByType<PauseAudioA12>();
+
+        if (audio == null)
+        {
+            Debug.LogWarning("A12: PauseAudioA12 NOT FOUND");
+            return;
+        }
+
+        if (paused)
+        {
+            audio.PauseSound();
+            Debug.Log("A12: PAUSED snapshot called");
+        }
+        else
+        {
+            audio.ResumeSound();
+            Debug.Log("A12: NORMAL snapshot called");
+        }
+    }
+
+
 
     void SaveLevelProgress()
     {
@@ -164,25 +212,26 @@ public class GameManager2D : MonoBehaviour
                 int levelNumber = i + 1;
                 int score = 0;
 
-
                 Player2D player =
                     FindFirstObjectByType<Player2D>();
 
-                if (player != null && level.coinItem != null)
+                if (player != null &&
+                    level.coinItem != null)
                 {
                     score = player.GetCoinCount() *
                         level.coinItem.pointsPerCoin;
                 }
 
                 SaveManager.Instance.CompleteLevel(
-                    levelNumber, score, loader.levels.Length
+                    levelNumber,
+                    score,
+                    loader.levels.Length
                 );
+
                 Debug.Log("Level score: " + score);
                 Debug.Log("Completed level: " + levelNumber);
                 return;
             }
         }
     }
-
-
 }

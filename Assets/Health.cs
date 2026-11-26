@@ -25,7 +25,7 @@ public class Health : MonoBehaviour
     {
         if (stats != null)
         {
-            hp = Mathf.Clamp(stats.maxHP, 1, 3);      
+            hp = Mathf.Clamp(stats.maxHP, 1, 3);
         }
 
         sr = GetComponent<SpriteRenderer>();
@@ -43,13 +43,26 @@ public class Health : MonoBehaviour
 
         UpdateHearts();
 
-        if (audioSource != null && hurtClip != null)
+        // New hit sound
+        if (SoundManagerA12.Instance != null)
+        {
+            SoundManagerA12.Instance.PlayHit();
+        }
+        else if (audioSource != null && hurtClip != null)
+        {
             audioSource.PlayOneShot(hurtClip);
+        }
 
         Debug.Log("Player HP: " + hp);
 
         if (hp <= 0)
         {
+            // New player death sound
+            if (SoundManagerA12.Instance != null)
+            {
+                SoundManagerA12.Instance.PlayPlayerDeath();
+            }
+
             if (gameManager != null)
                 gameManager.LoseGame();
             else
@@ -86,11 +99,10 @@ public class Health : MonoBehaviour
         if (hp <= 0) return;
 
         int maxHP = stats != null
-    ? Mathf.Clamp(stats.maxHP, 1, 3)
-    : 3;
+            ? Mathf.Clamp(stats.maxHP, 1, 3)
+            : 3;
 
         hp = Mathf.Min(hp + amount, maxHP);
-
 
         UpdateHearts();
 

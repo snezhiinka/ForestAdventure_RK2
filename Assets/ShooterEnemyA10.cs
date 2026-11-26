@@ -58,6 +58,12 @@ public class ShooterEnemyA10 : MonoBehaviour
                 timer = windUp;
                 SetSprite(aimSprite);
                 sr.color = Color.red;
+
+                // A12: Enemy warning sound
+                if (SoundManagerA12.Instance != null)
+                {
+                    SoundManagerA12.Instance.PlayEnemyWarning();
+                }
             }
         }
         else if (state == State.Aim)
@@ -161,11 +167,20 @@ public class ShooterEnemyA10 : MonoBehaviour
             bullet.GetComponent<EnemyBulletA10>();
 
         if (projectile != null)
+        {
             if (stats != null)
             {
                 projectile.speed = stats.speed;
                 projectile.damage = stats.damage;
             }
+
             projectile.Launch(direction);
+        }
+
+        // A12: Enemy shooting sound
+        if (SoundManagerA12.Instance != null)
+        {
+            SoundManagerA12.Instance.PlayEnemyShoot();
+        }
     }
 }
