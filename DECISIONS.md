@@ -148,3 +148,12 @@ Author: Amanova Gulnura
 | 2026-11-26 | The pause snapshot was called, but the music volume did not change. | I tested the Console logs and added an AudioSource volume fallback in PauseAudioA12. |
 | 2026-11-26 | The original settings had only one volume slider. | I added separate Music and SFX sliders using AudioSettingsA12 and PlayerPrefs. |
 
+## Assignment 13 – Juice Pass
+
+**Date: 30 November 2026**
+
+- I used AI to add particle effects for coin pickup, landing, damage, death and victory.
+- The first particle effects looked too similar. I changed their size, color, shape and movement to make them different.
+- Death and victory particles were not visible for enough time. I added delays and used unscaled time.
+- I used Shader Graph and MaterialPropertyBlock to create a white hit flash without creating a new material for every hit.
+- I fixed overlapping background music and moved the FPS counter inside GameHUD. I tested the game on my iPhone 13 Pro and recorded around 30 FPS using Unity Profiler.

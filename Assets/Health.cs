@@ -17,6 +17,14 @@ public class Health : MonoBehaviour
     public GameObject heart2;
     public GameObject heart3;
 
+    // A13: Particle effects
+    public GameObject hitVFX;
+    public GameObject deathVFX;
+    public CameraFollowA10 cameraShake;
+    public HitStopA13 hitStop;
+
+    public HitFlashA13 hitFlash;
+
     private AudioSource audioSource;
     private SpriteRenderer sr;
     private bool invincible = false;
@@ -42,8 +50,20 @@ public class Health : MonoBehaviour
         hp = Mathf.Max(hp, 0);
 
         UpdateHearts();
+        // A13: Shader hit flash
+        if (hitFlash != null)
+        {
+            hitFlash.Flash();
+        }
 
-        // New hit sound
+        // A13: Hit particles
+        if (hitVFX != null)
+        {
+            Instantiate(hitVFX, transform.position,
+                Quaternion.identity);
+        }
+
+        // A12: Hit sound
         if (SoundManagerA12.Instance != null)
         {
             SoundManagerA12.Instance.PlayHit();
@@ -57,7 +77,14 @@ public class Health : MonoBehaviour
 
         if (hp <= 0)
         {
-            // New player death sound
+            // A13: Death particles
+            if (deathVFX != null)
+            {
+                Instantiate(deathVFX, transform.position,
+                    Quaternion.identity);
+            }
+
+            // A12: Player death sound
             if (SoundManagerA12.Instance != null)
             {
                 SoundManagerA12.Instance.PlayPlayerDeath();
@@ -72,6 +99,17 @@ public class Health : MonoBehaviour
 
             return;
         }
+        // A13: Screen Shake
+        if (cameraShake != null)
+        {
+            cameraShake.Shake();
+        }
+
+        // A13: Hit Stop
+        if (hitStop != null)
+        {
+            hitStop.StopTime();
+        }
 
         StartCoroutine(Invincibility());
     }
@@ -80,19 +118,11 @@ public class Health : MonoBehaviour
     {
         invincible = true;
 
-        for (int i = 0; i < 10; i++)
-        {
-            if (sr != null)
-                sr.enabled = !sr.enabled;
-
-            yield return new WaitForSeconds(0.2f);
-        }
-
-        if (sr != null)
-            sr.enabled = true;
+        yield return new WaitForSeconds(2f);
 
         invincible = false;
     }
+
 
     public void Heal(int amount)
     {

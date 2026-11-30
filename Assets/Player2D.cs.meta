@@ -1,2 +1,14 @@
 fileFormatVersion: 2
 guid: 945ade3cbe1e54990ade30b24d1229ab
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - stats: {instanceID: 0}
+  - gameManager: {instanceID: 0}
+  - coinVFX: {fileID: 5305275531837303144, guid: d5abb3c39a3ef4b31bda64502590ee1a, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

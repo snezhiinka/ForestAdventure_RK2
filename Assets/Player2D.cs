@@ -9,6 +9,11 @@ public class Player2D : MonoBehaviour
     public float fallLimit = -6f;
 
     public GameManager2D gameManager;
+    // A13: Particle effects
+    public GameObject coinVFX;
+    public GameObject landingVFX;
+    private bool wasOnGround = true;
+
 
     public bool canJump = true;
     public bool useThreeLives = false;
@@ -112,6 +117,23 @@ public class Player2D : MonoBehaviour
         }
 
         animator.SetBool("Grounded", onGround);
+        // A13: Landing particles
+if (onGround && !wasOnGround)
+{
+    if (landingVFX != null)
+    {
+        Vector3 feetPosition = new Vector3(
+            bounds.center.x,
+            bounds.min.y + 0.12f,
+            transform.position.z
+        );
+
+        Instantiate(landingVFX, feetPosition,
+            Quaternion.identity);
+    }
+}
+
+wasOnGround = onGround;
 
         if (canJump && jumpAction != null &&
             jumpAction.WasPressedThisFrame() && onGround)
@@ -158,9 +180,16 @@ public class Player2D : MonoBehaviour
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Coin"))
-        {
-            Destroy(other.gameObject);
-            coins++;
+{
+    // A13: Coin pickup particles
+    if (coinVFX != null)
+    {
+        Instantiate(coinVFX, other.transform.position,
+            Quaternion.identity);
+    }
+
+    Destroy(other.gameObject);
+    coins++;
 
             // A12: Use the new coin sound instead of the old AudioSource
             if (SoundManagerA12.Instance != null)

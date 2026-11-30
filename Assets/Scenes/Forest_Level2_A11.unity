@@ -347,6 +347,7 @@ GameObject:
   - component: {fileID: 244351963}
   - component: {fileID: 244351964}
   - component: {fileID: 244351965}
+  - component: {fileID: 244351966}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -496,8 +497,8 @@ Transform:
   m_GameObject: {fileID: 244351957}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.79, y: -2.63, z: 0}
-  m_LocalScale: {x: 0.85, y: 0.87, z: 1}
+  m_LocalPosition: {x: -6.79, y: -2.56, z: 0}
+  m_LocalScale: {x: 0.76, y: 0.75, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -518,9 +519,9 @@ MonoBehaviour:
   jumpForce: 12
   speed: 6
   fallLimit: -6
-  audioSource: {fileID: 244351963}
-  coinSound: {fileID: 8300000, guid: 67d6e91e70bbe4044a036a9f21916bae, type: 3}
   gameManager: {fileID: 2121627672}
+  coinVFX: {fileID: 5305275531837303144, guid: d5abb3c39a3ef4b31bda64502590ee1a, type: 3}
+  landingVFX: {fileID: 5305275531837303144, guid: 885ef8a92c7a04815a4d3181b931af28, type: 3}
   canJump: 1
   useThreeLives: 0
 --- !u!82 &244351963
@@ -672,6 +673,31 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &244351966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 244351957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02fd97479b17142379d358b079abb701, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  hp: 3
+  stats: {fileID: 0}
+  hurtClip: {fileID: 0}
+  healClip: {fileID: 0}
+  gameManager: {fileID: 0}
+  heart1: {fileID: 0}
+  heart2: {fileID: 0}
+  heart3: {fileID: 0}
+  hitVFX: {fileID: 5305275531837303144, guid: f908752f51126450dbe9cf42697571c5, type: 3}
+  deathVFX: {fileID: 5305275531837303144, guid: 854399493e44442378234e0691828d1c, type: 3}
+  cameraShake: {fileID: 0}
+  hitStop: {fileID: 0}
+  hitFlash: {fileID: 0}
 --- !u!1 &246814665
 GameObject:
   m_ObjectHideFlags: 0
@@ -807,7 +833,7 @@ Transform:
   m_GameObject: {fileID: 246814665}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.1599998, y: -1.58, z: 0}
+  m_LocalPosition: {x: -3.1599998, y: -1.98, z: 0}
   m_LocalScale: {x: 0.27, y: 0.31, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3407,7 +3433,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.38482872, g: 0, b: 0.5188679, a: 1}
+  m_Color: {r: 0.38482872, g: 0, b: 0.5188679, a: 0.56078434}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4243,7 +4269,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.42745098}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4455,6 +4481,7 @@ MonoBehaviour:
   gameHUD: {fileID: 32346537}
   nextLevelName: Forest_Data_A11
   pausePanel: {fileID: 212440133}
+  winVFX: {fileID: 0}
 --- !u!1001 &2139562206
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4579,7 +4606,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2522057788727545213, guid: 897391f9381c24550b33d5d2102ba36d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.86
+      value: -2.73
       objectReference: {fileID: 0}
     - target: {fileID: 2522057788727545213, guid: 897391f9381c24550b33d5d2102ba36d, type: 3}
       propertyPath: m_LocalPosition.z
