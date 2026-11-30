@@ -1,3 +1,54 @@
+# Assignment 13 — Juice Pass
+
+**Student:** Amanova Gulnura  
+**Game:** Magic Forest  
+**Engine:** Unity 6  
+**Platform:** iOS
+
+## Particle Effects
+
+Five particle effects were added:
+
+- Coin pickup — golden particles.
+- Landing — dust particles.
+- Hit — red impact particles.
+- Death — purple particles.
+- Victory — colorful confetti.
+
+## Game Feel
+
+- Screen Shake when the player takes damage.
+- Hit Stop for 0.05 seconds.
+- Hit Flash using Shader Graph.
+
+## Post-processing
+
+- Bloom
+- Color Adjustments
+- Vignette
+
+## Performance Testing
+
+- Device: iPhone 13 Pro
+- Observed performance: approximately 30 FPS
+- Development Build enabled
+- Unity Profiler used to check CPU, rendering and memory.
+
+## New Scripts
+
+- FPSCounterA13.cs
+- HitFlashA13.cs
+- HitStopA13.cs
+
+## AI Usage
+
+AI was used to support development and debugging. Problems, changes and decisions are described in DECISIONS.md.
+
+## Result
+
+The game includes three playable levels, sound effects, visual effects and a progress saving system.
+
+---
 
 # Assignment 12 — Sound Pass
 
