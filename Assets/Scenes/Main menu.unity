@@ -1177,8 +1177,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: -6679744627663538150, guid: d5cc348c3e2e64c6dbcf1216d7e0b046, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -1844,7 +1844,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 180, y: -80}
+  m_AnchoredPosition: {x: 35.9, y: -80}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &326347495
@@ -2632,7 +2632,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 106.8}
+  m_AnchoredPosition: {x: 0, y: 94.7}
   m_SizeDelta: {x: 530.9, y: 33.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &570047766
@@ -3577,7 +3577,9 @@ MonoBehaviour:
   fullscreenToggle: {fileID: 1173903399}
   musicToggle: {fileID: 326347495}
   volumeSlider: {fileID: 570047766}
+  sfxSlider: {fileID: 1006050120}
   bgSound: {fileID: 0}
+  audioMixer: {fileID: 24100000, guid: 81c485448445d488dbc95dbb5a43e417, type: 2}
 --- !u!114 &621105928
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3597,7 +3599,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 621105920}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bd3609fe0a59b45cdb461d0fb5b23267, type: 3}
   m_Name: 
@@ -5263,6 +5265,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 621105927}
+        m_TargetAssemblyTypeName: ProfileSettings, Assembly-CSharp
+        m_MethodName: SetSFXVolume
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!224 &1006050121
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5282,7 +5296,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 57.2}
+  m_AnchoredPosition: {x: 0, y: 28.9}
   m_SizeDelta: {x: 530.9, y: 33.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1011123742
@@ -6311,7 +6325,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1173903398
 RectTransform:
   m_ObjectHideFlags: 0

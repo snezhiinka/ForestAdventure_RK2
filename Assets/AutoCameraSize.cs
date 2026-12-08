@@ -1,9 +1,9 @@
-
 using UnityEngine;
 
 public class AutoCameraSize : MonoBehaviour
 {
     public float normalSize = 4.77f;
+    public float referenceAspect = 2.2f;
 
     private Camera cam;
 
@@ -14,7 +14,7 @@ public class AutoCameraSize : MonoBehaviour
 
     void Update()
     {
-        float size = normalSize * (16f / 9f) / cam.aspect;
+        float size = normalSize * referenceAspect / cam.aspect;
 
         cam.orthographicSize = Mathf.Max(normalSize, size);
     }

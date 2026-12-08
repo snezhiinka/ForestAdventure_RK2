@@ -118,6 +118,20 @@ public class PatrollerA10 : MonoBehaviour
         direction = player.position.x > transform.position.x
             ? 1 : -1;
 
+        if (direction == 1 &&
+            transform.position.x >= startX + moveDistance)
+        {
+            StopMoving();
+            return;
+        }
+
+        if (direction == -1 &&
+            transform.position.x <= startX - moveDistance)
+        {
+            StopMoving();
+            return;
+        }
+
         Move(direction, chaseSpeed);
     }
 
@@ -159,6 +173,22 @@ public class PatrollerA10 : MonoBehaviour
         spriteRenderer.color = originalColor;
         nextAttackTime = Time.time + cooldown;
         state = State.Chase;
+    }
+    void OnCollisionStay2D(Collision2D collision)
+    {
+        Health health = collision.gameObject.GetComponent<Health>();
+
+        if (health == null || health != playerHealth)
+            return;
+
+        if (Time.time >= nextAttackTime)
+        {
+            health.TakeDamage(damage);
+
+            nextAttackTime = Time.time + cooldown;
+            spriteRenderer.color = originalColor;
+            state = State.Chase;
+        }
     }
 
     bool CanSeePlayer()

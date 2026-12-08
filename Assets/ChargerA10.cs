@@ -89,7 +89,7 @@ public class ChargerA10 : MonoBehaviour
                 timer = dashDuration;
                 frameTimer = 0f;
                 frameIndex = 0;
-
+                rb.constraints = RigidbodyConstraints2D.FreezeRotation;
                 state = State.Dash;
             }
         }
@@ -156,7 +156,12 @@ public class ChargerA10 : MonoBehaviour
         rb.linearVelocity = new Vector2(
             0f, rb.linearVelocity.y
         );
+
+        rb.constraints =
+            RigidbodyConstraints2D.FreezeRotation |
+            RigidbodyConstraints2D.FreezePositionX;
     }
+
 
     void OnCollisionEnter2D(Collision2D other)
     {

@@ -16,10 +16,14 @@ MonoBehaviour:
   chaseSpeed: 2.5
   moveDistance: 1.44
   chaseDistance: 3
-  visionRange: 4
-  visionAngle: 120
+  visionRange: 5
+  visionAngle: 180
   maxHP: 3
   damage: 1
   attackRange: 1.8
-  windUp: 0.6
-  cooldown: 1.5
+  windUp: 0
+  cooldown: 1
+  detectionRange: 4
+  dashSpeed: 8
+  dashDuration: 0.5
+  recoveryTime: 1.5
