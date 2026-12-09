@@ -75,4 +75,10 @@ Magic Forest — жайлы 2D платформалық шытырман оқи�
 6. `06_settings_en.png` — settings: volume, language, player name
 7. `07_lose_en.png` — Game Over with "Watch ad +1 HP" (rewarded ad)
 
-Screenshots were rendered from the real game scenes in Unity at phone resolution (2532×1170).
+Screenshots 1–7 were rendered from the real game scenes in Unity at phone resolution (2532×1170).
+
+Real Android device (`screenshots_phone/`, 1280×764, test banner visible):
+8. `01_menu_ru_phone.jpg` — main menu (Russian) with the AdMob test banner
+9. `02_gameplay_phone.jpg` — level 1 with the floating joystick
+10. `03_levels_kk_phone.jpg` — level select (Kazakh) with the test banner
+11. `04_pause_kk_phone.jpg` — pause (Kazakh), FPS 30 on the phone
