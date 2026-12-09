@@ -1,0 +1,155 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_Texts_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: e3aa049c05b424939bb9f2a0837a0b4b, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 683007795200
+    m_Localized: Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683255259136
+    m_Localized: Levels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453440
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453441
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453442
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453443
+    m_Localized: Reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453444
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453445
+    m_Localized: Music volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453446
+    m_Localized: Sound effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453447
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453448
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453449
+    m_Localized: Restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453450
+    m_Localized: Main menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453451
+    m_Localized: You win!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453452
+    m_Localized: Game over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453453
+    m_Localized: Jump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453454
+    m_Localized: Privacy Policy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453455
+    m_Localized: Watch Ad +1 HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453456
+    m_Localized: Fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453457
+    m_Localized: Reset all progress?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683263647744
+    m_Localized: Yes, reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683263647745
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683263647746
+    m_Localized: Play again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683263647747
+    m_Localized: Try again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683263647748
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283089157742592
+    m_Localized: Ad not ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283089241628672
+    m_Localized: How to play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283089241628673
+    m_Localized: Reset progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283089241628674
+    m_Localized: Level 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283089241628675
+    m_Localized: Level 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283089241628676
+    m_Localized: Level 3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283089241628677
+    m_Localized: Player name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283089241628678
+    m_Localized: Enter name...
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

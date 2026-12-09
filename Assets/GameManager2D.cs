@@ -16,6 +16,13 @@ public class GameManager2D : MonoBehaviour
     public GameObject winVFX;
 
     private bool gameEnded = false;
+    private bool bossBarWasActive = false;
+    private Coroutine loseRoutine;
+
+    public bool IsGameEnded
+    {
+        get { return gameEnded; }
+    }
 
     void Start()
     {
@@ -81,7 +88,7 @@ public class GameManager2D : MonoBehaviour
             Application.CanStreamedLevelBeLoaded(nextScene))
         {
             Time.timeScale = 1f;
-            SceneManager.LoadScene(nextScene);
+            SceneFader.LoadScene(nextScene);
         }
         else
         {
@@ -140,7 +147,7 @@ public class GameManager2D : MonoBehaviour
         if (SoundManagerA12.Instance != null)
             SoundManagerA12.Instance.PlayDefeat();
 
-        StartCoroutine(LoseDelay());
+        loseRoutine = StartCoroutine(LoseDelay());
     }
 
     // A13: Wait for death particles
@@ -154,10 +161,44 @@ public class GameManager2D : MonoBehaviour
             gameHUD.SetActive(false);
 
         if (bossBar != null)
+        {
+            bossBarWasActive = bossBar.activeSelf;
             bossBar.SetActive(false);
+        }
 
         if (losePanel != null)
             losePanel.SetActive(true);
+
+        loseRoutine = null;
+    }
+
+    // RK2: continue the same level after a Rewarded Ad.
+    // Coins, enemies and level progress stay as they are.
+    public void Revive()
+    {
+        if (!gameEnded) return;
+
+        if (loseRoutine != null)
+        {
+            StopCoroutine(loseRoutine);
+            loseRoutine = null;
+        }
+
+        CancelHitFeedback();
+
+        gameEnded = false;
+
+        if (losePanel != null)
+            losePanel.SetActive(false);
+
+        if (gameHUD != null)
+            gameHUD.SetActive(true);
+
+        if (bossBar != null && bossBarWasActive)
+            bossBar.SetActive(true);
+
+        Time.timeScale = 1f;
+        SetPauseAudio(false);
     }
 
     public void PauseGame()
@@ -193,7 +234,7 @@ public class GameManager2D : MonoBehaviour
         Time.timeScale = 1f;
         SetPauseAudio(false);
 
-        SceneManager.LoadScene(
+        SceneFader.LoadScene(
             SceneManager.GetActiveScene().name
         );
     }
@@ -205,7 +246,7 @@ public class GameManager2D : MonoBehaviour
         Time.timeScale = 1f;
         SetPauseAudio(false);
 
-        SceneManager.LoadScene("Main menu");
+        SceneFader.LoadScene("Main menu");
     }
 
     // A13: Prevent Hit Stop conflicts

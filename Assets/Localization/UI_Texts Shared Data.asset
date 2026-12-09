@@ -1,0 +1,160 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI_Texts Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI_Texts
+  m_TableCollectionNameGuidString: e3aa049c05b424939bb9f2a0837a0b4b
+  m_Entries:
+  - m_Id: 683007795200
+    m_Key: play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683255259136
+    m_Key: levels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453440
+    m_Key: settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453441
+    m_Key: quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453442
+    m_Key: back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453443
+    m_Key: reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453444
+    m_Key: music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453445
+    m_Key: volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453446
+    m_Key: sfx
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453447
+    m_Key: language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453448
+    m_Key: resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453449
+    m_Key: restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453450
+    m_Key: menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453451
+    m_Key: win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453452
+    m_Key: lose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453453
+    m_Key: jump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453454
+    m_Key: privacy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453455
+    m_Key: reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453456
+    m_Key: fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683259453457
+    m_Key: reset_confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683263647744
+    m_Key: yes_reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683263647745
+    m_Key: cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683263647746
+    m_Key: play_again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683263647747
+    m_Key: try_again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683263647748
+    m_Key: pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283089157742592
+    m_Key: ad_not_ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283089241628672
+    m_Key: how_to_play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283089241628673
+    m_Key: reset_progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283089241628674
+    m_Key: level_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283089241628675
+    m_Key: level_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283089241628676
+    m_Key: level_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283089241628677
+    m_Key: player_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283089241628678
+    m_Key: name_placeholder
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 288239359511232786
+  references:
+    version: 2
+    RefIds:
+    - rid: 288239359511232786
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796743489767

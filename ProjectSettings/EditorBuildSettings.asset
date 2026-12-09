@@ -54,4 +54,6 @@ EditorBuildSettings:
     path: Assets/Scenes/Forest_Level2_A10.unity
     guid: 6e2058577d6134800b1d1c1912f88053
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 8e41c7920ffad48d7ab8e9b830e50ed7, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.localization.settings: {fileID: 11400000, guid: 3d13ee5578fdc4609be53fb9931ab0ae, type: 2}

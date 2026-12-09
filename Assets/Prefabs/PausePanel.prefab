@@ -542,8 +542,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: GAME PAUSED
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2310d3de094df4c218bbc28c4bfbae3c, type: 2}
-  m_sharedMaterial: {fileID: -3492004471801447448, guid: 2310d3de094df4c218bbc28c4bfbae3c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b60319c868bb9459489acd32895bd667, type: 2}
+  m_sharedMaterial: {fileID: -6801462325217213614, guid: b60319c868bb9459489acd32895bd667, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -573,7 +573,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535

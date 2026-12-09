@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class LevelSelectMenu : MonoBehaviour
 {
@@ -10,11 +11,13 @@ public class LevelSelectMenu : MonoBehaviour
     public Button level1Button;
     public Button level2Button;
     public Button level3Button;
+    // RK2: the game has only 3 levels.
+    // These two old buttons are hidden at runtime.
     public Button level4Button;
     public Button level5Button;
 
     public Color unlockedColor = Color.white;
-    public Color lockedColor = new Color(0.4f, 0.4f, 0.4f, 1f);
+    public Color lockedColor = new Color(0.55f, 0.5f, 0.55f, 0.85f);
 
     void Start()
     {
@@ -46,8 +49,14 @@ public class LevelSelectMenu : MonoBehaviour
         SetButtonState(level1Button, true);
         SetButtonState(level2Button, level2Open);
         SetButtonState(level3Button, level3Open);
-        SetButtonState(level4Button, false);
-        SetButtonState(level5Button, false);
+        HideButton(level4Button);
+        HideButton(level5Button);
+    }
+
+    void HideButton(Button button)
+    {
+        if (button != null)
+            button.gameObject.SetActive(false);
     }
 
     void SetButtonState(Button button, bool isUnlocked)
@@ -65,11 +74,21 @@ public class LevelSelectMenu : MonoBehaviour
                 ? unlockedColor
                 : lockedColor;
         }
+
+        // RK2: locked level = grey plaque + faded text
+        TMP_Text text = button.GetComponentInChildren<TMP_Text>(true);
+
+        if (text != null)
+        {
+            Color c = text.color;
+            c.a = isUnlocked ? 1f : 0.45f;
+            text.color = c;
+        }
     }
 
     public void PlayLevel1()
     {
-        SceneManager.LoadScene("Forest_Level1_A11");
+        SceneFader.LoadScene("Forest_Level1_A11");
     }
 
     public void PlayLevel2()
@@ -77,7 +96,7 @@ public class LevelSelectMenu : MonoBehaviour
         if (SaveManager.Instance != null &&
             SaveManager.Instance.data.unlockedLevels.Contains(2))
         {
-            SceneManager.LoadScene("Forest_Level2_A11");
+            SceneFader.LoadScene("Forest_Level2_A11");
         }
     }
 
@@ -86,7 +105,7 @@ public class LevelSelectMenu : MonoBehaviour
         if (SaveManager.Instance != null &&
             SaveManager.Instance.data.unlockedLevels.Contains(3))
         {
-            SceneManager.LoadScene("Forest_Data_A11");
+            SceneFader.LoadScene("Forest_Data_A11");
         }
     }
 

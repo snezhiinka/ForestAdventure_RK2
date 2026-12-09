@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class ShooterEnemyA10 : MonoBehaviour
@@ -16,6 +15,10 @@ public class ShooterEnemyA10 : MonoBehaviour
     public float windUp = 0.6f;
     public float cooldown = 2f;
     public LayerMask wallLayer;
+
+    public int poolSize = 5;
+
+    private BulletPool bulletPool;
 
     enum State { Idle, Aim, Shoot, Cooldown }
     State state = State.Idle;
@@ -39,6 +42,18 @@ public class ShooterEnemyA10 : MonoBehaviour
         originalColor = sr.color;
 
         SetSprite(idleSprite);
+
+        // A14-A15: Object Pooling
+        if (bulletPrefab != null)
+        {
+            GameObject poolObject =
+                new GameObject("EnemyBulletPool");
+
+            bulletPool =
+                poolObject.AddComponent<BulletPool>();
+
+            bulletPool.Initialize(bulletPrefab, poolSize);
+        }
     }
 
     void Update()
@@ -46,23 +61,26 @@ public class ShooterEnemyA10 : MonoBehaviour
         if (player == null) return;
 
         // Face the player
-        sr.flipX = player.position.x < transform.position.x;
+        sr.flipX =
+            player.position.x < transform.position.x;
 
         if (state == State.Idle)
         {
             SetSprite(idleSprite);
 
-            if (CanSeePlayer() && Time.time >= nextShotTime)
+            if (CanSeePlayer() &&
+                Time.time >= nextShotTime)
             {
                 state = State.Aim;
                 timer = windUp;
+
                 SetSprite(aimSprite);
                 sr.color = Color.red;
 
-                // A12: Enemy warning sound
                 if (SoundManagerA12.Instance != null)
                 {
-                    SoundManagerA12.Instance.PlayEnemyWarning();
+                    SoundManagerA12.Instance
+                        .PlayEnemyWarning();
                 }
             }
         }
@@ -124,8 +142,9 @@ public class ShooterEnemyA10 : MonoBehaviour
         if (Camera.main == null)
             return false;
 
-        Vector3 view = Camera.main.WorldToViewportPoint(
-            transform.position);
+        Vector3 view =
+            Camera.main.WorldToViewportPoint(
+                transform.position);
 
         if (view.z <= 0f ||
             view.x < 0f || view.x > 1f ||
@@ -143,13 +162,15 @@ public class ShooterEnemyA10 : MonoBehaviour
 
     void Shoot()
     {
-        if (bulletPrefab == null) return;
+        if (bulletPrefab == null ||
+            bulletPool == null)
+            return;
 
         bool facingLeft =
             player.position.x < transform.position.x;
 
-        Vector3 spawnPosition = transform.position +
-            new Vector3(
+        Vector3 spawnPosition =
+            transform.position + new Vector3(
                 facingLeft ? -0.75f : 0.75f,
                 0f,
                 0f
@@ -158,8 +179,8 @@ public class ShooterEnemyA10 : MonoBehaviour
         Vector2 direction =
             player.position - spawnPosition;
 
-        GameObject bullet = Instantiate(
-            bulletPrefab,
+        // Get a reusable bullet from the pool
+        GameObject bullet = bulletPool.GetBullet(
             spawnPosition,
             Quaternion.identity);
 
@@ -177,7 +198,6 @@ public class ShooterEnemyA10 : MonoBehaviour
             projectile.Launch(direction);
         }
 
-        // A12: Enemy shooting sound
         if (SoundManagerA12.Instance != null)
         {
             SoundManagerA12.Instance.PlayEnemyShoot();

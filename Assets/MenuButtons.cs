@@ -21,7 +21,8 @@ public class MenuButtons : MonoBehaviour
     public void Play()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("Forest_Level1");
+        // RK2: old scene "Forest_Level1" is not in the build
+        SceneFader.LoadScene("Forest_Level1_A11");
     }
 
     public void Settings()

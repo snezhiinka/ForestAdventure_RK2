@@ -157,3 +157,56 @@ Author: Amanova Gulnura
 - Death and victory particles were not visible for enough time. I added delays and used unscaled time.
 - I used Shader Graph and MaterialPropertyBlock to create a white hit flash without creating a new material for every hit.
 - I fixed overlapping background music and moved the FPS counter inside GameHUD. I tested the game on my iPhone 13 Pro and recorded around 30 FPS using Unity Profiler.
+# RK2 (Assignments 8–15) — Final polish
+**Date: 9 December 2026** · Branch: `mobile-ui` · Unity 6000.6.0f1
+
+## My requests
+Fix localization (EN/RU/KK), restyle Settings and Levels like the main menu, keep only 3 levels, 3 hearts on all levels, Rewarded Ad revive on the Game Over screen, fix the AdBehaviour error, check pooling and Android readiness, add light visual effects. No commits, no deleting files, no build without my permission.
+
+## Problems found during analysis
+| Problem | Cause |
+|---|---|
+| Some texts stayed in English | AutoLocalizeUI finds keys by the English text; keys for HOW TO PLAY, RESET PROGRESS, labels were missing |
+| Text size jumped between languages, text covered the flowers | Auto-size 40–100% on every button separately |
+| Levels 1–2 lost after the first enemy touch | `useThreeLives = 0`, hearts not assigned, `Player2D` called `LoseGame()` on contact |
+| Level 2: `Health.gameManager` empty | death would reload the scene instead of showing Game Over |
+| Level 1 has two GameManager2D | Health and Player used different managers |
+| AdBehaviour error | ads were destroyed/reloaded inside the SDK callback and again when Play Mode closed |
+| Editor ad placeholder sets `Time.timeScale = 1` on close | game continued behind Game Over after a skipped ad |
+| Android package id was the template id | `com.UnityTechnologies...urpblank` |
+| `MenuButtons.Play` loaded old scene `Forest_Level1` | scene is not in the build |
+
+Correction: in the first analysis I wrote that there is no pause panel. That was wrong — `PausePanel` and `Btn_Pause` already exist as prefabs. The setup script reuses them.
+
+## Decisions and changes
+- **Editor tool instead of manual YAML editing:** `Assets/RK2/Editor/MagicForestSetupRK2.cs`, menu *Tools > Magic Forest*. It adds translations through the Localization API, restyles the menus, adds hearts / revive button, sets Android ids. It can be run again safely. Old objects (Level 4/5 buttons, old `Btn_Rewarded`) are **hidden, not deleted**.
+- **Localization:** new keys `how_to_play, reset_progress, level_1..3, player_name, name_placeholder, ad_not_ready`; reward = "WATCH AD +1 HP / РЕКЛАМА +1 ЖИЗНЬ / ЖАРНАМА +1 ӨМІР". New `ButtonTextFitter`: buttons with the same sprite and height get one font size (the size that fits the longest word). 22 % side padding keeps text away from the flowers. Font Arsenal SDF already contains all Russian and Kazakh letters.
+- **Settings / Levels:** main menu background + soft pink veil, flower plaque title and buttons, green slider with a flower handle and pink fill, EN/RU/KZ plaques (selected language is highlighted), player name field moved into Settings and saved. Levels: one column "LEVEL 1/2/3", locked = grey plaque + faded text.
+- **Health:** one system (`Health.cs`). Enemy touch = −1 heart; 2 s invincibility with blinking prevents several hearts per collision. Falling = −1 heart and return to the last safe ground point. Restart reloads the scene → 3 hearts.
+- **Rewarded revive:** `ReviveWithAd.cs` on the Game Over screen of all 3 levels. Reward only after the SDK reward callback; decision is made after the ad closes. Skipped/failed/not loaded ad → no reward, game stays paused. Once per attempt. After revive: 1 heart, 3 s invincibility, safe position, `GameManager2D.Revive()` restores HUD, time and audio; coins and enemies stay.
+- **AdsManager:** `IsShowingFullscreenAd` blocks two full-screen ads, reload is delayed (not inside the SDK callback), no `Destroy()` while the app/Play Mode is quitting. Test ad unit ids only.
+- **Effects (cheap):** `SceneFader` (fade between scenes, unscaled time), `ButtonPressFX` (button squeeze, added automatically), `PanelPopIn` (Win/Lose/Pause/Settings appear with a small bounce), `CoinPopText` ("+1" above a collected coin, lives 0.7 s).
+- **Pooling:** `BulletPool` / `EnemyBulletA10` checked — no double return, state reset in `OnEnable`, speed/damage from `EnemyStats`. Not changed.
+- **Android:** `com.amanova.magicforest`, company "Amanova", IL2CPP, ARM64, min SDK 26. Build was **not** started.
+
+## What was tested
+- Runtime and Editor scripts compiled with Unity's Roslyn compiler — 0 errors.
+- Setup menu ran in the Editor: translations, 3 levels, main menu, Android settings — no errors in Editor.log.
+- Entering/leaving Play Mode in the Editor produced no exceptions (no AdBehaviour error).
+- **Not yet tested by me visually:** the look of Settings/Levels, the revive flow, font sizes in each language, on a phone. See the test list below.
+
+## RK2 — design round 2 (my feedback after the first look)
+**My feedback:** green frame in Settings/Levels does not match the game; player name is not needed; buttons on Game Over are badly placed; fonts are different in EN/RU/KK.
+
+| Problem | Cause | Fix |
+|---|---|---|
+| Fonts look different | Main menu used both LiberationSans and Arsenal; LiberationSans has no Kazakh letters, so Ң/Ә came from a fallback font | New font asset `Assets/Fonts/Arsenal-Bold SDF.asset` (Arsenal Bold has all EN/RU/KK letters, 185 characters prepared). All texts in the 4 scenes and in PausePanel/Bomb prefabs use it; it is also the TMP default font |
+| Green frame, logo through the panel | Settings/Levels used the green card and the main-menu picture with the big "Magic Forest" logo | Green card hidden (not deleted). Background = same valley picture without the logo (`Долина водопадов под старым деревом (1).png`) + soft veil |
+| Labels hard to read | dark pink text on a busy picture | Light cream letters with a brown outline (`Arsenal-Bold SDF Outline.mat`), like the logo |
+| Text sizes jump | level buttons were in one size group with "Reset progress" | Level plaques are bigger (own group); all plaque texts are the same brown colour |
+| Player name | not needed | `Label_Name` and `Field_Name_NEW` hidden (not deleted) |
+| Game Over buttons over the title ribbon | revive button at y=12 | Column under the title: revive (main action, bigger) → Play again → Main menu |
+| Victory screen too dark, blue/green buttons, extra "YOU WIN!" | WinPanel image alpha 0.39, Button tint colours blue/green, text duplicated the title in the picture | Picture opaque, neutral tint (pressed = slightly darker), WinText hidden |
+| Pause buttons not translated | buttons were pictures with English text | Flower plaques with translated text, dark veil, title "PAUSE" |
+
+**Tool:** `Tools > Magic Forest > Debug: Render Preview Screens` renders menus and Game Over / Victory / Pause in EN/RU/KK to `Temp/RK2Preview/` without saving scenes. I used it to check the design.
