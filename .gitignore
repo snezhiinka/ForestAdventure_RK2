@@ -27,3 +27,8 @@
 *.keystore
 *.jks
 user.keystore
+
+# build outputs
+/Builds/
+*.apk
+*.aab
