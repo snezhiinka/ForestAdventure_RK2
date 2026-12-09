@@ -15,108 +15,70 @@ public class ProfileSettings : MonoBehaviour
     public AudioSource bgSound;
     public AudioMixer audioMixer;
 
+    // RK2: all settings are read from and written to save.json
+    // through SaveManager (no PlayerPrefs any more)
+    ForestSaveData Data
+    {
+        get { return SaveManager.Instance.data; }
+    }
+
     void Start()
     {
         if (nameField != null)
-            nameField.SetTextWithoutNotify(
-                PlayerPrefs.GetString("PlayerName", "")
-            );
+            nameField.SetTextWithoutNotify(Data.playerName);
 
         if (colorDropdown != null)
-            colorDropdown.SetValueWithoutNotify(
-                PlayerPrefs.GetInt("PlayerColor", 0)
-            );
+            colorDropdown.SetValueWithoutNotify(Data.playerColor);
 
-        fullscreenToggle.SetIsOnWithoutNotify(
-            PlayerPrefs.GetInt("Fullscreen", 1) == 1
-        );
+        if (musicToggle != null)
+            musicToggle.SetIsOnWithoutNotify(Data.musicOn);
 
-        musicToggle.SetIsOnWithoutNotify(
-            PlayerPrefs.GetInt("Music", 1) == 1
-        );
-
-        float volume = PlayerPrefs.GetFloat("Volume", 1f);
-        float sfx = PlayerPrefs.GetFloat("SFXVolume", 1f);
-
-        if (SaveManager.Instance != null)
-        {
-            volume = SaveManager.Instance.data.musicVolume;
-            sfx = SaveManager.Instance.data.soundVolume;
-        }
-
-        volumeSlider.SetValueWithoutNotify(volume);
+        volumeSlider.SetValueWithoutNotify(Data.musicVolume);
 
         if (sfxSlider != null)
-            sfxSlider.SetValueWithoutNotify(sfx);
+            sfxSlider.SetValueWithoutNotify(Data.soundVolume);
 
-        Screen.fullScreen = fullscreenToggle.isOn;
-
-        ApplyMusicVolume(volume);
-        ApplySFXVolume(sfx);
+        ApplyMusicVolume(Data.musicVolume);
+        ApplySFXVolume(Data.soundVolume);
     }
 
     public void SaveName(string value)
     {
-        PlayerPrefs.SetString("PlayerName", value);
-        PlayerPrefs.Save();
+        SaveManager.Instance.SavePlayerName(value);
     }
 
     public void SaveColor(int index)
     {
-        PlayerPrefs.SetInt("PlayerColor", index);
-        PlayerPrefs.Save();
+        SaveManager.Instance.SavePlayerColor(index);
     }
 
     public void SetFullscreen(bool isOn)
     {
+        // mobile game: always full screen, nothing to save
         Screen.fullScreen = isOn;
-        PlayerPrefs.SetInt("Fullscreen", isOn ? 1 : 0);
-        PlayerPrefs.Save();
     }
 
     public void SetMusic(bool isOn)
     {
-        PlayerPrefs.SetInt("Music", isOn ? 1 : 0);
-        PlayerPrefs.Save();
-
+        SaveManager.Instance.SaveMusicOn(isOn);
         ApplyMusicVolume(volumeSlider.value);
     }
 
     public void SetVolume(float value)
     {
-        PlayerPrefs.SetFloat("Volume", value);
-        PlayerPrefs.Save();
-
         ApplyMusicVolume(value);
-
-        if (SaveManager.Instance != null)
-        {
-            SaveManager.Instance.SaveSettings(
-                value,
-                SaveManager.Instance.data.soundVolume
-            );
-        }
+        SaveManager.Instance.SaveSettings(value, Data.soundVolume);
     }
 
     public void SetSFXVolume(float value)
     {
-        PlayerPrefs.SetFloat("SFXVolume", value);
-        PlayerPrefs.Save();
-
         ApplySFXVolume(value);
-
-        if (SaveManager.Instance != null)
-        {
-            SaveManager.Instance.SaveSettings(
-                SaveManager.Instance.data.musicVolume,
-                value
-            );
-        }
+        SaveManager.Instance.SaveSettings(Data.musicVolume, value);
     }
 
     void ApplyMusicVolume(float value)
     {
-        bool musicOn = PlayerPrefs.GetInt("Music", 1) == 1;
+        bool musicOn = Data.musicOn;
 
         float db = 20f * Mathf.Log10(
             Mathf.Max(value, 0.0001f)
@@ -146,7 +108,7 @@ public class ProfileSettings : MonoBehaviour
 
     public void ResetAll()
     {
-        PlayerPrefs.DeleteAll();
+        SaveManager.Instance.ResetProfile();
         SceneManager.LoadScene("Main menu");
     }
 }

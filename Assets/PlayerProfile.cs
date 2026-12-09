@@ -10,11 +10,11 @@ public class PlayerProfile : MonoBehaviour
     void Start()
     {
         // Показываем имя игрока
-        string playerName = PlayerPrefs.GetString("PlayerName", "Player");
+        string playerName = SaveManager.Instance.data.playerName;
         nameText.text = playerName;
 
         // Получаем сохранённый цвет
-        int colorIndex = PlayerPrefs.GetInt("PlayerColor", 0);
+        int colorIndex = SaveManager.Instance.data.playerColor;
 
         // Красим шар
         GetComponent<Renderer>().material.color = colors[colorIndex];

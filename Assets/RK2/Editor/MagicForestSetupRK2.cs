@@ -386,6 +386,8 @@ public static class MagicForestSetupRK2
         StyleSlider(panel.Find("SFXSlider"), new Vector2(300f, RowY(1)),
             track, knob);
 
+        WireSettings(panel);
+
         // Music on/off: only the checkbox, the label is on the left
         Transform toggle = panel.Find("Toggle_Music");
         if (toggle != null)
@@ -1109,6 +1111,61 @@ public static class MagicForestSetupRK2
         colors.disabledColor = new Color(0.7f, 0.7f, 0.7f, 0.6f);
         button.colors = colors;
         EditorUtility.SetDirty(button);
+    }
+
+    // A12 fix: the music slider had no listener and the SFX slider
+    // changed music AND sound. Now: one slider = one setting.
+    static void WireSettings(Transform panel)
+    {
+        ProfileSettings profile = Object.FindFirstObjectByType<ProfileSettings>(
+            FindObjectsInactive.Include);
+        if (profile == null) return;
+
+        Slider music = panel.Find("MusicSlider") != null
+            ? panel.Find("MusicSlider").GetComponent<Slider>() : null;
+        Slider sfx = panel.Find("SFXSlider") != null
+            ? panel.Find("SFXSlider").GetComponent<Slider>() : null;
+        Toggle toggle = panel.Find("Toggle_Music") != null
+            ? panel.Find("Toggle_Music").GetComponent<Toggle>() : null;
+
+        if (music != null)
+        {
+            RemoveProfileCalls(music.onValueChanged, profile);
+            UnityEventTools.AddPersistentListener(music.onValueChanged,
+                new UnityAction<float>(profile.SetVolume));
+            profile.volumeSlider = music;
+            EditorUtility.SetDirty(music);
+        }
+
+        if (sfx != null)
+        {
+            RemoveProfileCalls(sfx.onValueChanged, profile);
+            UnityEventTools.AddPersistentListener(sfx.onValueChanged,
+                new UnityAction<float>(profile.SetSFXVolume));
+            profile.sfxSlider = sfx;
+            EditorUtility.SetDirty(sfx);
+        }
+
+        if (toggle != null)
+        {
+            RemoveProfileCalls(toggle.onValueChanged, profile);
+            UnityEventTools.AddPersistentListener(toggle.onValueChanged,
+                new UnityAction<bool>(profile.SetMusic));
+            profile.musicToggle = toggle;
+            EditorUtility.SetDirty(toggle);
+        }
+
+        EditorUtility.SetDirty(profile);
+    }
+
+    static void RemoveProfileCalls(UnityEventBase unityEvent,
+        ProfileSettings profile)
+    {
+        for (int i = unityEvent.GetPersistentEventCount() - 1; i >= 0; i--)
+        {
+            if (unityEvent.GetPersistentTarget(i) == profile)
+                UnityEventTools.RemovePersistentListener(unityEvent, i);
+        }
     }
 
     // Settings rows from top to bottom

@@ -15,6 +15,14 @@ public class ForestSaveData
 
     public float musicVolume = 1f;
     public float soundVolume = 1f;
+
+    // RK2: settings that were in PlayerPrefs are now in the same file.
+    // Old save files without these fields still load (default values).
+    public bool musicOn = true;
+    public string playerName = "";
+    public string language = "en";
+    public int playerColor = 0;
+    public bool oldPrefsMoved = false;
 }
 
 public class SaveManager : MonoBehaviour
@@ -24,6 +32,15 @@ public class SaveManager : MonoBehaviour
     public ForestSaveData data = new ForestSaveData();
 
     string savePath;
+
+    // RK2: SaveManager exists in every scene, also when a level
+    // is started directly in the Editor (no "missing SaveManager").
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    static void CreateOnStart()
+    {
+        if (Instance == null)
+            new GameObject("SaveManager").AddComponent<SaveManager>();
+    }
 
     void Awake()
     {
@@ -42,6 +59,7 @@ public class SaveManager : MonoBehaviour
         );
 
         Load();
+        MoveOldPlayerPrefs();
         Save();
 
         Debug.Log("Save file: " + savePath);
@@ -121,6 +139,76 @@ public class SaveManager : MonoBehaviour
         Save();
     }
 
+    // RK2: one time only — old PlayerPrefs keys are copied into save.json
+    // and deleted, so the player keeps name, language and music on/off.
+    void MoveOldPlayerPrefs()
+    {
+        if (data.oldPrefsMoved)
+            return;
+
+        data.playerName = PlayerPrefs.GetString("PlayerName", data.playerName);
+        data.language = PlayerPrefs.GetString("Language", data.language);
+        data.musicOn = PlayerPrefs.GetInt("Music", data.musicOn ? 1 : 0) == 1;
+        data.playerColor = PlayerPrefs.GetInt("PlayerColor", data.playerColor);
+
+        // volume: only if the JSON file had no own value yet
+        if (Mathf.Approximately(data.musicVolume, 1f))
+            data.musicVolume = PlayerPrefs.GetFloat("Volume", data.musicVolume);
+
+        if (Mathf.Approximately(data.soundVolume, 1f))
+            data.soundVolume = PlayerPrefs.GetFloat("SFXVolume", data.soundVolume);
+
+        string[] oldKeys =
+        {
+            "PlayerName", "Language", "Music", "PlayerColor",
+            "Volume", "SFXVolume", "Fullscreen",
+            "A12_MusicVolume", "A12_SfxVolume"
+        };
+
+        foreach (string key in oldKeys)
+            PlayerPrefs.DeleteKey(key);
+
+        PlayerPrefs.Save();
+
+        data.oldPrefsMoved = true;
+        Debug.Log("Old PlayerPrefs moved to save.json");
+    }
+
+    public void SaveMusicOn(bool isOn)
+    {
+        data.musicOn = isOn;
+        Save();
+    }
+
+    public void SavePlayerName(string playerName)
+    {
+        data.playerName = playerName;
+        Save();
+    }
+
+    public void SaveLanguage(string code)
+    {
+        data.language = code;
+        Save();
+    }
+
+    public void SavePlayerColor(int index)
+    {
+        data.playerColor = index;
+        Save();
+    }
+
+    // Settings "Reset" button: same result as before (name, language,
+    // music on/off and colour go back to default; levels stay)
+    public void ResetProfile()
+    {
+        data.playerName = "";
+        data.language = "en";
+        data.musicOn = true;
+        data.playerColor = 0;
+        Save();
+    }
+
     public void SaveSettings(float music, float sound)
     {
         data.musicVolume = Mathf.Clamp01(music);
@@ -129,9 +217,19 @@ public class SaveManager : MonoBehaviour
         Save();
     }
 
+    // Levels "Reset progress" button: levels, score and volume
+    // go back to default; name and language are kept
     public void ResetProgress()
     {
-        data = new ForestSaveData();
+        ForestSaveData fresh = new ForestSaveData();
+
+        fresh.playerName = data.playerName;
+        fresh.language = data.language;
+        fresh.musicOn = data.musicOn;
+        fresh.playerColor = data.playerColor;
+        fresh.oldPrefsMoved = true;
+
+        data = fresh;
         Save();
     }
 

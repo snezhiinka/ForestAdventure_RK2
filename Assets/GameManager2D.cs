@@ -211,6 +211,10 @@ public class GameManager2D : MonoBehaviour
         Time.timeScale = 0f;
 
         SetPauseAudio(true);
+
+        // A11 fix: progress and settings are written to save.json on pause
+        if (SaveManager.Instance != null)
+            SaveManager.Instance.Save();
     }
 
     public void ContinueGame()

@@ -18,9 +18,9 @@ public class LanguageSwitcher : MonoBehaviour
     {
         yield return LocalizationSettings.InitializationOperation;
 
-        // the language is saved in PlayerPrefs, so it is restored
+        // the language is saved in save.json, so it is restored
         // after the game is restarted
-        SetLanguage(PlayerPrefs.GetString("Language", "en"));
+        SetLanguage(SaveManager.Instance.data.language);
     }
 
     public void SetLanguage(string code)
@@ -40,8 +40,7 @@ public class LanguageSwitcher : MonoBehaviour
 
         LocalizationSettings.SelectedLocale = locale;
 
-        PlayerPrefs.SetString("Language", code);
-        PlayerPrefs.Save();
+        SaveManager.Instance.SaveLanguage(code);
 
         HighlightButtons(code);
 

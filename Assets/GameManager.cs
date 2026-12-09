@@ -130,6 +130,9 @@ public class GameManager : MonoBehaviour
             {
                 int nextLevel = currentLevel + 1;
 
+                // LEGACY: this old GameManager belongs to the first
+                // practice scenes (Level 1-5), which are NOT in the build.
+                // The real game uses GameManager2D + SaveManager (save.json).
                 int levelReached =
                     PlayerPrefs.GetInt("LevelReached", 1);
 

@@ -9,11 +9,11 @@ public class GameMusic : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
 
         // Берём сохранённую громкость
-        float savedVolume = PlayerPrefs.GetFloat("Volume", 1f);
+        float savedVolume = SaveManager.Instance.data.musicVolume;
         audioSource.volume = savedVolume;
 
         // Проверяем, включена ли музыка
-        bool musicOn = PlayerPrefs.GetInt("Music", 1) == 1;
+        bool musicOn = SaveManager.Instance.data.musicOn;
         audioSource.mute = !musicOn;
     }
 }

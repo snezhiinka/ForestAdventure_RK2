@@ -48,7 +48,8 @@ public class MenuButtons : MonoBehaviour
     public void SetVolume(float value)
     {
         bgSound.volume = value;
-        PlayerPrefs.SetFloat("Volume", value);
+        SaveManager.Instance.SaveSettings(
+            value, SaveManager.Instance.data.soundVolume);
     }
 
     public void Quit()
