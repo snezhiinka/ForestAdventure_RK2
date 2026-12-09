@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem.OnScreen;
 using UnityEngine.UI;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -186,6 +187,82 @@ public static class MagicForestSetupRK2
         SetupLevelScene(Level3Scene);
         SetupLevelScene(Level1Scene);
         SetupLevelScene(Level2Scene);
+    }
+
+    // A10 feedback: bigger floating joystick in all 3 levels
+    [MenuItem("Tools/Magic Forest/6. Floating Joystick (all levels)")]
+    public static void SetupJoysticksMenu()
+    {
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            return;
+
+        string openScene = SceneManager.GetActiveScene().path;
+
+        foreach (string path in new[] { Level1Scene, Level2Scene, Level3Scene })
+        {
+            EditorSceneManager.OpenScene(path);
+            SetupFloatingJoystick();
+            Save();
+        }
+
+        if (!string.IsNullOrEmpty(openScene))
+            EditorSceneManager.OpenScene(openScene);
+    }
+
+    static void SetupFloatingJoystick()
+    {
+        Transform ring = Find("JoystickRing");
+        if (ring == null)
+        {
+            Debug.LogWarning("RK2: JoystickRing not found");
+            return;
+        }
+
+        OnScreenStick stick = ring.GetComponentInChildren<OnScreenStick>(true);
+        if (stick == null) return;
+
+        // bigger ring and knob, longer stick movement
+        Place(ring, new Vector2(170f, 170f), new Vector2(240f, 240f));
+        RectTransform ringRect = (RectTransform)ring;
+        ringRect.anchorMin = ringRect.anchorMax = Vector2.zero;
+        Image ringImage = ring.GetComponent<Image>();
+        if (ringImage != null) ringImage.raycastTarget = false;
+
+        RectTransform knob = (RectTransform)stick.transform;
+        knob.anchorMin = knob.anchorMax = new Vector2(0.5f, 0.5f);
+        knob.anchoredPosition = Vector2.zero;
+        knob.sizeDelta = new Vector2(110f, 110f);
+        stick.movementRange = 70f;
+        stick.behaviour = OnScreenStick.Behaviour.RelativePositionWithStaticOrigin;
+        stick.useIsolatedInputActions = false;
+        EditorUtility.SetDirty(stick);
+
+        // invisible touch zone: lower-left part of the screen,
+        // behind the ring and behind all buttons
+        Transform parent = ring.parent;
+        Image zone = EnsureImage(parent, "JoystickTouchZone");
+        zone.sprite = null;
+        zone.color = new Color(1f, 1f, 1f, 0f);
+        zone.raycastTarget = true;
+        RectTransform z = zone.rectTransform;
+        z.anchorMin = Vector2.zero;
+        z.anchorMax = new Vector2(0.45f, 0.7f);
+        z.pivot = new Vector2(0.5f, 0.5f);
+        z.offsetMin = Vector2.zero;
+        z.offsetMax = Vector2.zero;
+        z.localScale = Vector3.one;
+        zone.transform.SetSiblingIndex(0);
+
+        FloatingJoystick floating = zone.GetComponent<FloatingJoystick>();
+        if (floating == null)
+            floating = zone.gameObject.AddComponent<FloatingJoystick>();
+        floating.ring = ringRect;
+        floating.stick = stick;
+        EditorUtility.SetDirty(floating);
+        EditorUtility.SetDirty(ring);
+
+        Debug.Log("RK2: floating joystick ready in " +
+                  SceneManager.GetActiveScene().name);
     }
 
     [MenuItem("Tools/Magic Forest/4. Android Player Settings")]
@@ -522,31 +599,68 @@ public static class MagicForestSetupRK2
             if (t != null) t.text = "Reset progress";
         }
 
-        // confirmation window
+        // confirmation window: full screen dark veil + cream card in the
+        // centre (bug on the phone: pivot was (350, 180), panel slid right)
         Transform confirm = panel.Find("ResetConfirmPanel");
         if (confirm != null)
         {
             confirm.SetAsLastSibling();
 
+            RectTransform cr = (RectTransform)confirm;
+            cr.anchorMin = Vector2.zero;
+            cr.anchorMax = Vector2.one;
+            cr.pivot = new Vector2(0.5f, 0.5f);
+            cr.offsetMin = Vector2.zero;
+            cr.offsetMax = Vector2.zero;
+            cr.localScale = Vector3.one;
+
+            Image veil = confirm.GetComponent<Image>();
+            if (veil != null)
+            {
+                veil.sprite = null;
+                veil.color = new Color(0.1f, 0.04f, 0.1f, 0.7f);
+                veil.raycastTarget = true;   // blocks the level cards
+            }
+
+            Image confirmCard = EnsureImage(confirm, "Card");
+            confirmCard.sprite = LoadSubSprite(PanelSheet, "_0");
+            confirmCard.color = Color.white;
+            confirmCard.preserveAspect = false;
+            Place(confirmCard.transform, Vector2.zero, new Vector2(1240f, 700f));
+            confirmCard.transform.SetSiblingIndex(0);
+
             TMP_Text question = null;
             foreach (Transform child in confirm)
             {
                 if (child.GetComponent<Button>() == null)
-                    question = child.GetComponent<TMP_Text>();
+                {
+                    TMP_Text t = child.GetComponent<TMP_Text>();
+                    if (t != null) question = t;
+                }
             }
 
             if (question != null)
             {
-                Place(question.transform, new Vector2(0f, 100f),
-                    new Vector2(760f, 110f));
+                // the card picture has a tree on the right: text a bit left
+                // fixed size, up to 2 lines: long Kazakh text still fits
+                Place(question.transform, new Vector2(-30f, 75f),
+                    new Vector2(680f, 130f));
                 question.alignment = TextAlignmentOptions.Center;
-                question.fontSize = 54f;
+                question.textWrappingMode = TextWrappingModes.Normal;
+                question.enableAutoSizing = false;
+                question.fontSize = 36f;
+                question.color = TextBrown;
+                if (mainFont != null)
+                {
+                    question.font = mainFont;
+                    question.fontSharedMaterial = mainFont.material;
+                }
             }
 
             StylePlaqueButton(confirm.Find("Btn_YesReset"), plaque,
-                new Vector2(-260f, -60f), new Vector2(480f, 150f));
+                new Vector2(-240f, -95f), new Vector2(400f, 118f));
             StylePlaqueButton(confirm.Find("Btn_NoReset"), plaque,
-                new Vector2(260f, -60f), new Vector2(480f, 150f));
+                new Vector2(180f, -95f), new Vector2(400f, 118f));
 
             AddPopIn(confirm);
         }

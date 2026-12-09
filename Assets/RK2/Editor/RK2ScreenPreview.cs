@@ -39,6 +39,7 @@ public static class RK2ScreenPreview
         Shot(menu, "SettingsPanel", "kk", "settings_kk");
         Shot(menu, "LevelPanel", "ru", "levels_ru");
         Shot(menu, "LevelPanel", "kk", "levels_kk");
+        Shot(menu, "ResetConfirmPanel", "kk", "reset_kk");
         Shot(level, "lose", "en", "lose_en");
         Shot(level, "lose", "kk", "lose_kk");
         Shot(level, "win", "ru", "win_ru");
