@@ -1,6 +1,7 @@
 using System.IO;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.Build.Profile;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
@@ -41,10 +42,25 @@ public static class AndroidBuildRK2
 
     static void Build(bool appBundle, bool development, string fileName)
     {
+        // Build only after the scripts were compiled for Android:
+        // the Google Ads plugin adds the AdMob App ID to the manifest only
+        // under UNITY_ANDROID. Without it the app closes at start.
+        // Unity 6: the active Build Profile decides the platform
+        // (it was iOS, so a simple switch went back to iOS).
         if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
         {
-            EditorUserBuildSettings.SwitchActiveBuildTarget(
-                BuildTargetGroup.Android, BuildTarget.Android);
+            BuildProfile android = AssetDatabase.LoadAssetAtPath<BuildProfile>(
+                "Assets/Settings/Build Profiles/Android\u2122.asset");
+
+            if (android != null)
+                BuildProfile.SetActiveBuildProfile(android);
+            else
+                EditorUserBuildSettings.SwitchActiveBuildTarget(
+                    BuildTargetGroup.Android, BuildTarget.Android);
+
+            Report("NOT BUILT: switched to Android. Wait for the scripts " +
+                   "to reload, then run the build again.");
+            return;
         }
 
         UseNewInputSystemOnly();
