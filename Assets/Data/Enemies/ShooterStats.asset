@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1135a6fb2b8ef4a3eadd7b4d0861da35, type: 3}
   m_Name: ShooterStats
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
-  speed: 7
+  speed: 6
   chaseSpeed: 0
   moveDistance: 0
   chaseDistance: 0

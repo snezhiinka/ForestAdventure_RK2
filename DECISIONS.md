@@ -210,3 +210,6 @@ Correction: in the first analysis I wrote that there is no pause panel. That was
 | Pause buttons not translated | buttons were pictures with English text | Flower plaques with translated text, dark veil, title "PAUSE" |
 
 **Tool:** `Tools > Magic Forest > Debug: Render Preview Screens` renders menus and Game Over / Victory / Pause in EN/RU/KK to `Temp/RK2Preview/` without saving scenes. I used it to check the design.
+
+## 2026-12-09 — Fixes after teacher feedback
+- A10: teacher said the numbers after the playtest were only proposed. Checked the project: Shooter cooldown was already raised to 3.0 s in A11 (ShooterStats.asset) but never written down; bullet speed was still 7. Changed bullet speed 7 → 6 in ShooterStats.asset. Before/after table and script map: docs/A10_EnemyAI.md. A new playtest with the slower bullet is still needed.
