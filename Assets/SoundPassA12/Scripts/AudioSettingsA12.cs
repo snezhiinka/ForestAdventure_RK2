@@ -8,13 +8,11 @@ public class AudioSettingsA12 : MonoBehaviour
     public Slider musicSlider;
     public Slider sfxSlider;
 
-    const string MusicKey = "A12_MusicVolume";
-    const string SfxKey = "A12_SfxVolume";
-
     void Start()
     {
-        float music = PlayerPrefs.GetFloat(MusicKey, 1f);
-        float sfx = PlayerPrefs.GetFloat(SfxKey, 1f);
+        // RK2: volume is stored in save.json (SaveManager)
+        float music = SaveManager.Instance.data.musicVolume;
+        float sfx = SaveManager.Instance.data.soundVolume;
 
         ApplyVolume("MusicVolume", music);
         ApplyVolume("SFXVolume", sfx);
@@ -42,15 +40,15 @@ public class AudioSettingsA12 : MonoBehaviour
     public void SetMusicVolume(float value)
     {
         ApplyVolume("MusicVolume", value);
-        PlayerPrefs.SetFloat(MusicKey, value);
-        PlayerPrefs.Save();
+        SaveManager.Instance.SaveSettings(
+            value, SaveManager.Instance.data.soundVolume);
     }
 
     public void SetSfxVolume(float value)
     {
         ApplyVolume("SFXVolume", value);
-        PlayerPrefs.SetFloat(SfxKey, value);
-        PlayerPrefs.Save();
+        SaveManager.Instance.SaveSettings(
+            SaveManager.Instance.data.musicVolume, value);
     }
 
     void OnDestroy()
