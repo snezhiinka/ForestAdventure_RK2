@@ -75,6 +75,22 @@ public class LevelSelectMenu : MonoBehaviour
                 : lockedColor;
         }
 
+        // RK2: level card — darker picture and a lock on locked levels
+        Transform thumb = button.transform.Find("Thumb");
+        if (thumb != null)
+        {
+            thumb.GetComponent<Image>().color = isUnlocked
+                ? Color.white
+                : new Color(0.45f, 0.42f, 0.5f, 1f);
+        }
+
+        Transform lockIcon = button.transform.Find("Lock");
+        if (lockIcon != null)
+        {
+            bool hasPicture = lockIcon.GetComponent<Image>().sprite != null;
+            lockIcon.gameObject.SetActive(!isUnlocked && hasPicture);
+        }
+
         // RK2: locked level = grey plaque + faded text
         TMP_Text text = button.GetComponentInChildren<TMP_Text>(true);
 

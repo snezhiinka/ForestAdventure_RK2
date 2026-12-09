@@ -40,10 +40,25 @@ public static class MagicForestSetupRK2
     static readonly Color LabelCream = new Color(1f, 0.96f, 0.88f, 1f);
     static readonly Color OutlineBrown = new Color(0.33f, 0.14f, 0.12f, 1f);
 
-    // one font for EN / RU / KK (Arsenal Bold has all Kazakh letters)
-    const string FontSource = "Assets/Fonts/Arsenal-Bold.ttf";
-    const string FontAssetPath = "Assets/Fonts/Arsenal-Bold SDF.asset";
-    const string OutlineMaterialPath = "Assets/Fonts/Arsenal-Bold SDF Outline.mat";
+    // one font for EN / RU / KK: Nunito ExtraBold (SIL OFL 1.1, has all Kazakh letters)
+    const string FontSource = "Assets/Fonts/Nunito-ExtraBold.ttf";
+    const string FontAssetPath = "Assets/Fonts/Nunito-ExtraBold SDF.asset";
+    // cream panel with a grass frame (existing UI sheet), used as "parchment"
+    const string PanelSheet =
+        "Assets/UI/ChatGPT Image 23 сент. 2026 г., 13_17_39 (2).png";
+
+    // optional: put a lock picture here and run the setup again
+    const string LockSpritePath = "Assets/Art/UI/Lock.png";
+
+    // pictures on the level cards (existing backgrounds)
+    static readonly string[] LevelThumbs =
+    {
+        "Assets/Art/Изображение ChatGPT 20 окт. 2026 г., 20_03_04.png",
+        "Assets/Art/Изображение ChatGPT 20 окт. 2026 г., 20_02_58.png",
+        "Assets/Art/Изображение ChatGPT 20 окт. 2026 г., 20_02_47.png"
+    };
+
+    const string OutlineMaterialPath = "Assets/Fonts/Nunito-ExtraBold SDF Outline.mat";
     const string FontCharacters =
         " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
         "[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~" +
@@ -196,7 +211,7 @@ public static class MagicForestSetupRK2
     // One font for all languages
     // ------------------------------------------------------------------
 
-    [MenuItem("Tools/Magic Forest/5. Create Font (Arsenal Bold)")]
+    [MenuItem("Tools/Magic Forest/5. Create Font (Nunito ExtraBold)")]
     public static void SetupFont()
     {
         mainFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontAssetPath);
@@ -213,9 +228,9 @@ public static class MagicForestSetupRK2
             mainFont = TMP_FontAsset.CreateFontAsset(source, 72, 8,
                 GlyphRenderMode.SDFAA, 1024, 1024,
                 AtlasPopulationMode.Dynamic, true);
-            mainFont.name = "Arsenal-Bold SDF";
-            mainFont.atlasTextures[0].name = "Arsenal-Bold SDF Atlas";
-            mainFont.material.name = "Arsenal-Bold SDF Material";
+            mainFont.name = "Nunito-ExtraBold SDF";
+            mainFont.atlasTextures[0].name = "Nunito-ExtraBold SDF Atlas";
+            mainFont.material.name = "Nunito-ExtraBold SDF Material";
 
             AssetDatabase.CreateAsset(mainFont, FontAssetPath);
             AssetDatabase.AddObjectToAsset(mainFont.atlasTextures[0], mainFont);
@@ -242,7 +257,7 @@ public static class MagicForestSetupRK2
             AssetDatabase.CreateAsset(outlineMaterial, OutlineMaterialPath);
         }
 
-        outlineMaterial.name = "Arsenal-Bold SDF Outline";
+        outlineMaterial.name = "Nunito-ExtraBold SDF Outline";
         outlineMaterial.SetTexture(ShaderUtilities.ID_MainTex,
             mainFont.atlasTextures[0]);
         outlineMaterial.EnableKeyword(ShaderUtilities.Keyword_Outline);
@@ -265,7 +280,7 @@ public static class MagicForestSetupRK2
         UnifyPrefab("Assets/Prefabs/Bomb.prefab");
 
         AssetDatabase.SaveAssets();
-        Debug.Log("RK2: font Arsenal-Bold SDF ready");
+        Debug.Log("RK2: font Nunito-ExtraBold SDF ready");
     }
 
     static void UnifyPrefab(string path)
@@ -294,8 +309,10 @@ public static class MagicForestSetupRK2
 
     static void ApplyFont(TMP_Text text, Sprite plaque)
     {
-        bool outlined = text.fontSharedMaterial == outlineMaterial &&
-                        outlineMaterial != null;
+        // outlined texts keep an outline (also after the font change)
+        bool outlined = outlineMaterial != null &&
+                        text.fontSharedMaterial != null &&
+                        text.fontSharedMaterial.name.Contains("Outline");
 
         text.font = mainFont;
         text.fontSharedMaterial = outlined ? outlineMaterial : mainFont.material;
@@ -360,8 +377,17 @@ public static class MagicForestSetupRK2
         Transform card = panel.Find("SettingsBackground");
         if (card != null) card.gameObject.SetActive(false);
 
+        // parchment card behind the rows (like the reference)
+        Image paper = EnsureImage(panel, "Parchment");
+        paper.sprite = LoadSubSprite(PanelSheet, "_0");
+        paper.color = Color.white;
+        paper.type = Image.Type.Simple;
+        paper.preserveAspect = false;
+        Place(paper.transform, new Vector2(0f, -45f), new Vector2(1720f, 970f));
+        paper.transform.SetSiblingIndex(1);
+
         MakeTitle(panel, plaque, buttonText, "Title_Settings",
-            "Settings", new Vector2(0f, 385f));
+            "Settings", new Vector2(0f, 420f));
 
         // left column: labels, right column: controls
         TMP_Text template = FindChildText(panel, "Music volume");
@@ -373,17 +399,19 @@ public static class MagicForestSetupRK2
         }
 
         // rows: label on the left, control on the right of the centre
-        StyleLabel(template, new Vector2(-300f, RowY(0)));
+        StyleLabel(template, new Vector2(LabelX, RowY(0)));
         MakeLabel(panel, template, "Label_SFX", "Sound effects",
-            new Vector2(-300f, RowY(1)));
+            new Vector2(LabelX, RowY(1)));
         MakeLabel(panel, template, "Label_Music", "Music",
-            new Vector2(-300f, RowY(2)));
+            new Vector2(LabelX, RowY(2)));
         MakeLabel(panel, template, "Label_Language", "Language",
-            new Vector2(-300f, RowY(3)));
+            new Vector2(LabelX, RowY(3)));
+        MakeLabel(panel, template, "Label_PlayerName", "Player name",
+            new Vector2(LabelX, RowY(4)));
 
-        StyleSlider(panel.Find("MusicSlider"), new Vector2(300f, RowY(0)),
+        StyleSlider(panel.Find("MusicSlider"), new Vector2(ControlX, RowY(0)),
             track, knob);
-        StyleSlider(panel.Find("SFXSlider"), new Vector2(300f, RowY(1)),
+        StyleSlider(panel.Find("SFXSlider"), new Vector2(ControlX, RowY(1)),
             track, knob);
 
         WireSettings(panel);
@@ -392,7 +420,8 @@ public static class MagicForestSetupRK2
         Transform toggle = panel.Find("Toggle_Music");
         if (toggle != null)
         {
-            Place(toggle, new Vector2(80f, RowY(2)), new Vector2(80f, 80f));
+            Place(toggle, new Vector2(ControlX - 215f, RowY(2)),
+                new Vector2(70f, 70f));
 
             Transform box = toggle.Find("Background");
             if (box != null)
@@ -407,9 +436,9 @@ public static class MagicForestSetupRK2
         }
 
         // language buttons: small flower plaques
-        StyleLanguageButton(panel.Find("Btn_EN"), plaque, 130f);
-        StyleLanguageButton(panel.Find("Btn_RU"), plaque, 310f);
-        StyleLanguageButton(panel.Find("Btn_KZ"), plaque, 490f);
+        StyleLanguageButton(panel.Find("Btn_EN"), plaque, ControlX - 170f);
+        StyleLanguageButton(panel.Find("Btn_RU"), plaque, ControlX);
+        StyleLanguageButton(panel.Find("Btn_KZ"), plaque, ControlX + 170f);
 
         LanguageSwitcher switcher =
             Object.FindFirstObjectByType<LanguageSwitcher>(
@@ -423,27 +452,28 @@ public static class MagicForestSetupRK2
             EditorUtility.SetDirty(switcher);
         }
 
-        // the player name is not needed in this game: hidden, not deleted
-        Transform nameField = panel.Find("Field_Name_NEW");
-        if (nameField != null) nameField.gameObject.SetActive(false);
+        // player name: saved in save.json, cleared by Reset
+        StyleNameField(panel.Find("Field_Name_NEW"), plaque);
 
+        // old name label (other position): the new one is Label_PlayerName
         Transform nameLabel = panel.Find("Label_Name");
         if (nameLabel != null) nameLabel.gameObject.SetActive(false);
 
         StylePlaqueButton(panel.Find("Btn_Back"), plaque,
-            new Vector2(-260f, -300f), new Vector2(480f, 150f));
+            new Vector2(-230f, -235f), new Vector2(400f, 118f));
         StylePlaqueButton(panel.Find("Btn_Reset"), plaque,
-            new Vector2(260f, -300f), new Vector2(480f, 150f));
+            new Vector2(230f, -235f), new Vector2(400f, 118f));
 
         Transform privacy = panel.Find("Btn_PrivacyPolicy");
         if (privacy != null)
         {
-            Place(privacy, new Vector2(0f, -420f), new Vector2(560f, 56f));
+            // small brown link inside the parchment, under the buttons
+            Place(privacy, new Vector2(0f, -330f), new Vector2(560f, 50f));
             TMP_Text t = privacy.GetComponentInChildren<TMP_Text>(true);
             if (t != null)
             {
-                t.color = LabelCream;
-                t.fontSize = 30f;
+                t.color = TextBrown;
+                t.fontSize = 26f;
                 t.fontStyle = FontStyles.Underline;
                 t.alignment = TextAlignmentOptions.Center;
             }
@@ -464,10 +494,15 @@ public static class MagicForestSetupRK2
         MakeTitle(panel, plaque, buttonText, "Title_Levels",
             "Levels", new Vector2(0f, 385f));
 
-        // only 3 levels, one column like in the main menu
-        StyleLevelButton(panel.Find("Btn_Level1"), plaque, "Level 1", 195f);
-        StyleLevelButton(panel.Find("Btn_Level2"), plaque, "Level 2", 15f);
-        StyleLevelButton(panel.Find("Btn_Level3"), plaque, "Level 3", -165f);
+        // only 3 levels: cards with a picture, like the reference
+        Sprite frame = LoadSubSprite(PanelSheet, "_2");
+        Sprite lockSprite = LoadFirstSprite(LockSpritePath);
+        for (int i = 0; i < 3; i++)
+        {
+            StyleLevelCard(panel.Find("Btn_Level" + (i + 1)), frame,
+                LoadFirstSprite(LevelThumbs[i]), plaque, lockSprite,
+                "Level " + (i + 1), (i - 1) * 470f);
+        }
 
         // Level 4 and 5 do not exist in the game: hidden, not deleted
         Transform level4 = panel.Find("Btn_Level4");
@@ -476,9 +511,9 @@ public static class MagicForestSetupRK2
         if (level5 != null) level5.gameObject.SetActive(false);
 
         StylePlaqueButton(panel.Find("Btn_BackLevels"), plaque,
-            new Vector2(-300f, -360f), new Vector2(480f, 150f));
+            new Vector2(-300f, -395f), new Vector2(440f, 130f));
         StylePlaqueButton(panel.Find("Btn_ResetProgress"), plaque,
-            new Vector2(300f, -360f), new Vector2(480f, 150f));
+            new Vector2(300f, -395f), new Vector2(440f, 130f));
 
         Transform resetText = panel.Find("Btn_ResetProgress");
         if (resetText != null)
@@ -962,18 +997,18 @@ public static class MagicForestSetupRK2
 
     static void StyleLabel(TMP_Text label, Vector2 position)
     {
-        Place(label.transform, position, new Vector2(520f, 80f));
-        label.alignment = TextAlignmentOptions.Right;
+        Place(label.transform, position, new Vector2(420f, 70f));
+        label.alignment = TextAlignmentOptions.Left;
         label.textWrappingMode = TextWrappingModes.NoWrap;
-        label.fontSize = 48f;
+        label.fontSize = 36f;
         label.fontStyle = FontStyles.UpperCase;
-        label.color = LabelCream;
+        label.color = TextBrown;     // brown text on the cream parchment
         label.raycastTarget = false;
 
-        if (outlineMaterial != null)
+        if (mainFont != null)
         {
             label.font = mainFont;
-            label.fontSharedMaterial = outlineMaterial;
+            label.fontSharedMaterial = mainFont.material;
         }
     }
 
@@ -982,7 +1017,7 @@ public static class MagicForestSetupRK2
     {
         if (slider == null) return;
 
-        Place(slider, position, new Vector2(520f, 60f));
+        Place(slider, position, new Vector2(500f, 52f));
 
         Image background = FindImage(slider, "Background");
         if (background != null)
@@ -1029,7 +1064,7 @@ public static class MagicForestSetupRK2
     {
         if (button == null) return;
 
-        Place(button, new Vector2(x, RowY(3)), new Vector2(170f, 84f));
+        Place(button, new Vector2(x, RowY(3)), new Vector2(155f, 72f));
 
         Image image = button.GetComponent<Image>();
         if (image != null)
@@ -1155,6 +1190,18 @@ public static class MagicForestSetupRK2
             EditorUtility.SetDirty(toggle);
         }
 
+        Transform nameField = panel.Find("Field_Name_NEW");
+        TMP_InputField input = nameField != null
+            ? nameField.GetComponent<TMP_InputField>() : null;
+        if (input != null)
+        {
+            RemoveProfileCalls(input.onEndEdit, profile);
+            UnityEventTools.AddPersistentListener(input.onEndEdit,
+                new UnityAction<string>(profile.SaveName));
+            profile.nameField = input;
+            EditorUtility.SetDirty(input);
+        }
+
         EditorUtility.SetDirty(profile);
     }
 
@@ -1171,7 +1218,155 @@ public static class MagicForestSetupRK2
     // Settings rows from top to bottom
     static float RowY(int row)
     {
-        return 200f - row * 115f;
+        return 205f - row * 82f;
+    }
+
+    // settings columns (inside the parchment)
+    const float LabelX = -270f;   // labels: left-aligned, 420 wide
+    const float ControlX = 250f;  // sliders, toggle, language, name
+
+    static Image EnsureImage(Transform parent, string name)
+    {
+        Transform t = parent.Find(name);
+        if (t == null)
+        {
+            GameObject go = new GameObject(name, typeof(RectTransform),
+                typeof(Image));
+            go.layer = parent.gameObject.layer;
+            t = go.transform;
+            t.SetParent(parent, false);
+        }
+
+        Image image = t.GetComponent<Image>();
+        image.raycastTarget = false;
+        return image;
+    }
+
+    static void StyleNameField(Transform field, Sprite plaque)
+    {
+        if (field == null) return;
+
+        field.gameObject.SetActive(true);
+        Place(field, new Vector2(ControlX, RowY(4)), new Vector2(500f, 78f));
+
+        Image image = field.GetComponent<Image>();
+        if (image != null)
+        {
+            image.sprite = plaque;
+            image.color = Color.white;
+            image.type = Image.Type.Simple;
+        }
+
+        TMP_InputField input = field.GetComponent<TMP_InputField>();
+        if (input == null) return;
+
+        input.characterLimit = 16;
+        input.lineType = TMP_InputField.LineType.SingleLine;
+
+        if (input.textViewport != null)
+        {
+            Stretch(input.textViewport);
+            input.textViewport.offsetMin = new Vector2(100f, 14f);
+            input.textViewport.offsetMax = new Vector2(-100f, -14f);
+        }
+
+        StyleFieldText(input.textComponent, 1f);
+        StyleFieldText(input.placeholder as TMP_Text, 0.55f);
+        EditorUtility.SetDirty(input);
+    }
+
+    static void StyleFieldText(TMP_Text text, float alpha)
+    {
+        if (text == null) return;
+
+        Stretch(text.rectTransform);
+        Color c = TextBrown;
+        c.a = alpha;
+        text.color = c;
+        text.fontSize = 28f;
+        text.enableAutoSizing = true;     // long Kazakh placeholder fits
+        text.fontSizeMin = 16f;
+        text.fontSizeMax = 28f;
+        text.fontStyle = FontStyles.Normal;
+        text.alignment = TextAlignmentOptions.Center;
+        if (mainFont != null)
+        {
+            text.font = mainFont;
+            text.fontSharedMaterial = mainFont.material;
+        }
+        EditorUtility.SetDirty(text);
+    }
+
+    // level card: grass frame + picture + flower plate with the name
+    static void StyleLevelCard(Transform card, Sprite frame, Sprite picture,
+        Sprite plaque, Sprite lockSprite, string label, float x)
+    {
+        if (card == null) return;
+
+        Place(card, new Vector2(x, 10f), new Vector2(430f, 420f));
+
+        Image image = card.GetComponent<Image>();
+        if (image != null)
+        {
+            image.sprite = frame;
+            image.color = Color.white;
+            image.type = Image.Type.Simple;
+            image.preserveAspect = false;
+        }
+        SoftTint(card.GetComponent<Button>());
+
+        // picture in the upper part of the frame (16:9)
+        Image thumb = EnsureImage(card, "Thumb");
+        thumb.sprite = picture;
+        thumb.color = Color.white;
+        thumb.preserveAspect = false;
+        RectTransform t = thumb.rectTransform;
+        t.anchorMin = new Vector2(0f, 1f);
+        t.anchorMax = new Vector2(1f, 1f);
+        t.pivot = new Vector2(0.5f, 1f);
+        t.offsetMin = new Vector2(62f, -252f);
+        t.offsetMax = new Vector2(-62f, -62f);
+        thumb.transform.SetSiblingIndex(0);
+
+        // flower plate at the bottom, the level name is on it
+        Image plate = EnsureImage(card, "Plate");
+        plate.sprite = plaque;
+        plate.color = Color.white;
+        plate.preserveAspect = false;
+        RectTransform pr = plate.rectTransform;
+        pr.anchorMin = pr.anchorMax = new Vector2(0.5f, 0f);
+        pr.pivot = new Vector2(0.5f, 0f);
+        pr.sizeDelta = new Vector2(380f, 120f);
+        pr.anchoredPosition = new Vector2(0f, 44f);
+        plate.transform.SetSiblingIndex(1);
+
+        TMP_Text text = card.GetComponentInChildren<TMP_Text>(true);
+        if (text != null)
+        {
+            // under the plate: AutoLocalizeUI keeps this rect as it is
+            text.transform.SetParent(plate.transform, false);
+            Stretch(text.rectTransform);
+            text.rectTransform.offsetMin = new Vector2(96f, 26f);
+            text.rectTransform.offsetMax = new Vector2(-96f, -26f);
+            text.text = label;
+            text.fontSize = 40f;
+            text.enableAutoSizing = true;
+            text.fontSizeMin = 18f;
+            text.fontSizeMax = 40f;
+            text.color = TextBrown;
+            text.alignment = TextAlignmentOptions.Center;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            EditorUtility.SetDirty(text);
+        }
+
+        // lock icon on locked levels (only if a lock picture exists)
+        Image lockImage = EnsureImage(card, "Lock");
+        lockImage.sprite = lockSprite;
+        lockImage.color = Color.white;
+        lockImage.preserveAspect = true;
+        Place(lockImage.transform, new Vector2(0f, 60f), new Vector2(120f, 120f));
+        lockImage.transform.SetAsLastSibling();
+        lockImage.gameObject.SetActive(false);
     }
 
     static void AddPopIn(Transform panel)
