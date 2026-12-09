@@ -5,7 +5,7 @@ Category: Games / Adventure · Content rating: Everyone (cartoon enemies, no blo
 Contains ads (AdMob, test mode during development) · No in-app purchases
 Privacy policy: https://github.com/snezhiinka/ForestAdventure_RK2/blob/main/PRIVACY_POLICY.md
 
-Graphics: `icon_512.png` (512×512) · `feature_graphic_1024x500.png` (1024×500) · `screenshots/` (7 × 2532×1170, landscape)
+Graphics: `icon_512.png` (512×512) · `feature_graphic_1024x500.png` (1024×500) · `screenshots/` (6 × 2532×1170, landscape)
 
 ---
 
@@ -68,14 +68,13 @@ Magic Forest — жайлы 2D платформалық шытырман оқи�
 ## Screenshots
 
 1. `01_menu_kk.png` — main menu (Kazakh)
-2. `02_level1_en.png` — level 1
 3. `03_level2_ru.png` — level 2
 4. `04_level3_kk.png` — level 3
 5. `05_levels_ru.png` — level select with saved progress
 6. `06_settings_en.png` — settings: volume, language, player name
 7. `07_lose_en.png` — Game Over with "Watch ad +1 HP" (rewarded ad)
 
-Screenshots 1–7 were rendered from the real game scenes in Unity at phone resolution (2532×1170).
+Screenshots 1–6 were rendered from the real game scenes in Unity at phone resolution (2532×1170).
 
 Real Android device (`screenshots_phone/`, 1280×764, test banner visible):
 8. `01_menu_ru_phone.jpg` — main menu (Russian) with the AdMob test banner
