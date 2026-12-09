@@ -22,3 +22,8 @@
 *.slnx
 *.user
 /MagicForest_iOS_BackUpThisFolder_ButDontShipItWithYourGame/
+
+# Android signing — never commit
+*.keystore
+*.jks
+user.keystore
