@@ -16,3 +16,13 @@ Read slowly; each block is about 20–30 seconds. Total ≈ 2:30.
 
 Before recording, check on the phone yourself: the interstitial and the rewarded ad really appear (test ads).
 Do not say something works if you did not see it on the phone.
+
+## Script map (end of the video, ~40 s) — show docs/ScriptMap_A14.png
+
+Simple English (A2). Point at each box while you speak.
+
+> This is my script map. In the middle is the SaveManager. It keeps everything in one file, save.json.
+> GameManager2D saves when I finish a level and when I pause. The Settings save the volume and the player name. The Level Select menu reads the save and shows locked levels.
+> On the left are languages. The LanguageSwitcher changes the language, and AutoLocalizeUI changes all texts. The language is also saved in the SaveManager.
+> On the right are ads. The AdsManager lives in all scenes. It shows the banner only in the menu, and the interstitial between levels, not more than once in three minutes. When I lose, the ReviveWithAd button asks for a rewarded ad. Only in the reward callback the player gets one more heart.
+> At the top is the bullet pool. The shooter enemy takes a bullet from the pool. The bullet goes back to the pool when it hits something or after three seconds. So the game does not create new objects all the time.
